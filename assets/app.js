@@ -21,7 +21,9 @@
   /* ---------- Markdown 전처리: ::: 블록 ---------- */
   // ::: code 파일명         → 코드 뷰어 자리
   // ::: tip|note|warn|key [제목]  ...  :::   → 강조 박스
+  // 확인 문제 목록 + <details>정답 및 해설</details> → 클릭형 퀴즈
   function preprocess(md) {
+    md = buildQuizzes(md)
     const lines = md.split('\n')
     const out = []
     let inFence = false
@@ -39,6 +41,49 @@
       } else out.push(line)
     }
     return out.join('\n')
+  }
+
+  /* ---------- 확인 문제 → 클릭형 퀴즈 ---------- */
+  // "1. 질문" + "   a) .. b) .. c) .. d) .." 목록과 바로 뒤의
+  // <details><summary>정답 및 해설</summary> 블록(**N.** x) 정답, "N. 해설")을 읽어 퀴즈 하나로 바꿉니다.
+  // 형식이 맞지 않으면 원문 그대로 둡니다.
+  function buildQuizzes(md) {
+    const lines = md.split('\n')
+    for (let i = 0; i < lines.length; i++) {
+      if (!/^<details><summary>정답 및 해설<\/summary>/.test(lines[i])) continue
+      const endIdx = lines.findIndex((l, j) => j > i && /^<\/details>/.test(l))
+      if (endIdx < 0) break
+      let s = i
+      while (s > 0 && !lines[s - 1].trim()) s--
+      while (s > 0 && /^(\d+\.\s|\s+a\)\s)/.test(lines[s - 1])) s--
+      const qs = []
+      for (const l of lines.slice(s, i)) {
+        const m = l.match(/^(\d+)\.\s+(.*)$/)
+        if (m) qs.push({ n: m[1], text: m[2], opts: [] })
+        else if (l.trim() && qs.length) {
+          qs[qs.length - 1].opts = l.trim().split(/\s+(?=[a-d]\)\s)/).map((o) => ({ k: o[0], text: o.slice(2).trim() }))
+        }
+      }
+      const body = lines.slice(i + 1, endIdx).join('\n')
+      const answers = {}
+      for (const m of body.matchAll(/\*\*(\d+)\.\*\*\s*([a-d])\)/g)) answers[m[1]] = m[2]
+      const expl = {}
+      for (const m of body.matchAll(/^(\d+)\.\s+(.+)$/gm)) expl[m[1]] = m[2]
+      if (!qs.length || qs.some((q) => !answers[q.n] || q.opts.length < 2)) continue
+
+      const inline = (t) => marked.parseInline(t)
+      const html = `<div class="quiz"><div class="quiz-head"><span class="quiz-score">0 / ${qs.length} 정답</span>` +
+        `<button type="button" class="quiz-reset">다시 풀기</button></div>` +
+        qs.map((q) => `<div class="quiz-q" data-answer="${answers[q.n]}">` +
+          `<p class="quiz-text"><b>${q.n}.</b> ${inline(q.text)}</p><div class="quiz-opts">` +
+          q.opts.map((o) => `<button type="button" class="quiz-opt" data-k="${o.k}"><span class="quiz-k">${o.k}</span><span>${inline(o.text)}</span></button>`).join('') +
+          `</div><div class="quiz-fb" hidden><b class="quiz-result"></b>${expl[q.n] ? ` <span>${inline(expl[q.n])}</span>` : ''}</div></div>`).join('') +
+        `</div>`
+      const block = ['', html.replace(/\n/g, ' '), '']
+      lines.splice(s, endIdx - s + 1, ...block)
+      i = s + block.length - 1
+    }
+    return lines.join('\n')
   }
 
   /* ---------- 공통 ---------- */
@@ -338,7 +383,35 @@
     t = setTimeout(() => { location.hash = e.target.value ? `#/search/${encodeURIComponent(e.target.value)}` : '#/' }, 250)
   })
 
-  // 정답 토글(details) 상태와 무관하게 퀴즈 클릭 편의
+  // 확인 문제: 보기 클릭 → 바로 채점
+  document.addEventListener('click', (e) => {
+    const quiz = e.target.closest('.quiz')
+    if (!quiz) return
+    if (e.target.closest('.quiz-reset')) {
+      $$('.quiz-q', quiz).forEach((q) => {
+        q.classList.remove('answered')
+        $$('.quiz-opt', q).forEach((b) => { b.classList.remove('correct', 'wrong'); b.disabled = false })
+        $('.quiz-fb', q).hidden = true
+      })
+    } else {
+      const opt = e.target.closest('.quiz-opt')
+      const q = opt && opt.closest('.quiz-q')
+      if (!q || q.classList.contains('answered')) return
+      const ans = q.dataset.answer
+      const ok = opt.dataset.k === ans
+      q.classList.add('answered')
+      opt.classList.add(ok ? 'correct' : 'wrong')
+      $(`.quiz-opt[data-k="${ans}"]`, q).classList.add('correct')
+      $$('.quiz-opt', q).forEach((b) => (b.disabled = true))
+      const fb = $('.quiz-fb', q)
+      fb.className = 'quiz-fb ' + (ok ? 'ok' : 'no')
+      $('.quiz-result', fb).textContent = ok ? '정답입니다!' : `오답입니다. 정답은 ${ans})`
+      fb.hidden = false
+    }
+    const right = $$('.quiz-q.answered', quiz).filter((q) => !$('.quiz-opt.wrong', q)).length
+    $('.quiz-score', quiz).textContent = `${right} / ${$$('.quiz-q', quiz).length} 정답`
+  })
+
   syncHl()
   route()
 })()
