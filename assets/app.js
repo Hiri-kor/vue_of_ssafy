@@ -23,7 +23,7 @@
   // ::: tip|note|warn|key [제목]  ...  :::   → 강조 박스
   // 확인 문제 목록 + <details>정답 및 해설</details> → 클릭형 퀴즈
   function preprocess(md) {
-    md = buildQuizzes(md)
+    md = buildQuizzes(md.replace(/\r\n?/g, '\n')) // Windows 줄바꿈(CRLF) 통일
     const lines = md.split('\n')
     const out = []
     let inFence = false
