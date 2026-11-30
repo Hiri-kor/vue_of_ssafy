@@ -1,4 +1,4 @@
-// 교안 Markdown(content/) + 강의 코드(code/)를 하나의 assets/data.js로 묶는 스크립트
+// 학습 노트 Markdown(content/) + 강의 코드(code/)를 하나의 assets/data.js로 묶는 스크립트
 // 사용법:  node scripts/build.mjs
 // - code/ 아래에 새 강의 폴더(예: 03_Basic_Syntax_02)를 넣고 다시 실행하면 자동으로 반영됩니다.
 // - 폴더 이름이 content/lectures.json 의 codePrefix(예: "03_")로 시작하면 해당 강의에 연결됩니다.

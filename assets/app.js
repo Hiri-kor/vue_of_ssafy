@@ -82,7 +82,7 @@
       <section class="hero">
         <p class="eyebrow">SSAFY 16기 · Python · Vue</p>
         <h1>Vue 학습 노트</h1>
-        <p>교안 내용과 강의 실습 코드를 한 곳에서. 강의를 들으며 섹션별로 <b>학습 완료</b>를 체크하고,
+        <p>학습 내용과 강의 실습 코드를 한 곳에서. 강의를 들으며 섹션별로 <b>학습 완료</b>를 체크하고,
         실습 파일(<code>TODO</code>)과 정답(<code>done/</code>)을 나란히 비교해 보세요.</p>
       </section>
       <div class="cards">

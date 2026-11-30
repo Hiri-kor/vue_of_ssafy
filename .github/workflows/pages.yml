@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build data.js (교안 + 강의 코드 묶기)
+      - name: Build data.js (학습 노트 + 강의 코드 묶기)
         run: node scripts/build.mjs
       - name: Prepare site
         run: |
