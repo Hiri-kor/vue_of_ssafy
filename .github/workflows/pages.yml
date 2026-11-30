@@ -1,0 +1,39 @@
+# main 브랜치에 push하면 assets/data.js를 다시 만들고 GitHub Pages에 배포합니다.
+# 저장소 Settings → Pages → Source 를 "GitHub Actions" 로 설정하세요.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build data.js (교안 + 강의 코드 묶기)
+        run: node scripts/build.mjs
+      - name: Prepare site
+        run: |
+          mkdir _site
+          cp -r index.html assets code _site/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+      - id: deployment
+        uses: actions/deploy-pages@v4

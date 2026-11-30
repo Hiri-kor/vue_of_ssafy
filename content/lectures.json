@@ -1,0 +1,56 @@
+[
+  {
+    "id": "intro",
+    "no": 1,
+    "date": "2026-11-25",
+    "session": "",
+    "title": "Introduction of Vue",
+    "file": "01-introduction.md",
+    "codePrefix": "01_"
+  },
+  {
+    "id": "syntax1",
+    "no": 2,
+    "date": "2026-11-30",
+    "session": "오전",
+    "title": "Basic Syntax 01",
+    "file": "02-basic-syntax-01.md",
+    "codePrefix": "02_"
+  },
+  {
+    "id": "syntax2",
+    "no": 3,
+    "date": "2026-11-30",
+    "session": "오후",
+    "title": "Basic Syntax 02",
+    "file": "03-basic-syntax-02.md",
+    "codePrefix": "03_"
+  },
+  {
+    "id": "sfc",
+    "no": 4,
+    "date": "2026-12-01",
+    "session": "",
+    "title": "Single File Components",
+    "file": "04-single-file-components.md",
+    "codePrefix": "04_"
+  },
+  {
+    "id": "state-flow",
+    "no": 5,
+    "date": "2026-12-02",
+    "session": "",
+    "title": "Component State Flow",
+    "file": "05-component-state-flow.md",
+    "codePrefix": "05_"
+  },
+  {
+    "id": "router",
+    "no": 6,
+    "date": "2026-12-03",
+    "session": "",
+    "title": "Vue Router",
+    "file": "06-vue-router.md",
+    "codePrefix": "06_"
+  }
+]

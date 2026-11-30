@@ -1,0 +1,9 @@
+# 원본 교안 PDF는 용량이 크고(각 30~50MB) 사이트에 필요하지 않아 제외
+*.pdf
+
+# 강의 코드 중 Vite 프로젝트가 생기면 의존성/빌드 결과는 제외
+node_modules/
+dist/
+
+.DS_Store
+Thumbs.db

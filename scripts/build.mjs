@@ -1,0 +1,80 @@
+// 교안 Markdown(content/) + 강의 코드(code/)를 하나의 assets/data.js로 묶는 스크립트
+// 사용법:  node scripts/build.mjs
+// - code/ 아래에 새 강의 폴더(예: 03_Basic_Syntax_02)를 넣고 다시 실행하면 자동으로 반영됩니다.
+// - 폴더 이름이 content/lectures.json 의 codePrefix(예: "03_")로 시작하면 해당 강의에 연결됩니다.
+// - 폴더 안의 done/ 하위 파일은 "정답", 나머지는 "실습" 파일로 짝지어집니다.
+
+import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs'
+import { join, extname, relative, sep } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const ROOT = join(fileURLToPath(import.meta.url), '..', '..')
+const CONTENT = join(ROOT, 'content')
+const CODE = join(ROOT, 'code')
+
+const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', '.vite', '.idea', '.vscode'])
+const TEXT_EXT = new Set([
+  '.html', '.htm', '.js', '.mjs', '.cjs', '.ts', '.vue', '.css', '.scss',
+  '.json', '.md', '.txt', '.jsx', '.tsx', '.py',
+])
+const SKIP_FILES = new Set(['package-lock.json', 'yarn.lock', 'pnpm-lock.yaml'])
+const MAX_SIZE = 200 * 1024
+
+const toPosix = (p) => p.split(sep).join('/')
+
+function walk(dir, base = dir, out = []) {
+  for (const name of readdirSync(dir).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))) {
+    const full = join(dir, name)
+    const st = statSync(full)
+    if (st.isDirectory()) {
+      if (!SKIP_DIRS.has(name)) walk(full, base, out)
+    } else {
+      const ext = extname(name).toLowerCase()
+      if (TEXT_EXT.has(ext) && !SKIP_FILES.has(name) && st.size <= MAX_SIZE) {
+        out.push(toPosix(relative(base, full)))
+      }
+    }
+  }
+  return out
+}
+
+function collectCode(dirName) {
+  const dirPath = join(CODE, dirName)
+  const map = new Map()
+  for (const rel of walk(dirPath)) {
+    const isDone = rel.startsWith('done/')
+    const key = isDone ? rel.slice(5) : rel
+    if (!map.has(key)) map.set(key, { key })
+    const entry = map.get(key)
+    const source = readFileSync(join(dirPath, rel), 'utf8').replace(/\r\n/g, '\n')
+    entry[isDone ? 'done' : 'practice'] = { path: `code/${dirName}/${rel}`, source }
+  }
+  // 실행 가능한 단일 html 파일(= CDN 방식)만 "새 탭에서 실행" 링크를 붙임
+  return [...map.values()].map((e) => ({
+    ...e,
+    runnable: e.key.endsWith('.html') && !e.key.includes('/'),
+  }))
+}
+
+const lectures = JSON.parse(readFileSync(join(CONTENT, 'lectures.json'), 'utf8'))
+const codeDirs = existsSync(CODE)
+  ? readdirSync(CODE).filter((d) => statSync(join(CODE, d)).isDirectory())
+  : []
+
+const result = lectures.map((lec) => {
+  const mdPath = join(CONTENT, lec.file)
+  const markdown = existsSync(mdPath) ? readFileSync(mdPath, 'utf8').replace(/\r\n/g, '\n') : ''
+  const dirs = codeDirs.filter((d) => lec.codePrefix && d.startsWith(lec.codePrefix))
+  const code = dirs.map((dir) => ({ dir, files: collectCode(dir) }))
+  return { ...lec, markdown, code }
+})
+
+const data = { builtAt: new Date().toISOString(), lectures: result }
+const out = `// 자동 생성 파일입니다. 직접 수정하지 말고 \`node scripts/build.mjs\`를 실행하세요.\nwindow.SITE_DATA = ${JSON.stringify(data)};\n`
+writeFileSync(join(ROOT, 'assets', 'data.js'), out)
+
+for (const l of result) {
+  const n = l.code.reduce((s, c) => s + c.files.length, 0)
+  console.log(`${String(l.no).padStart(2)}. ${l.title.padEnd(26)} md:${l.markdown ? 'O' : 'X'}  code: ${l.code.map((c) => c.dir).join(', ') || '-'} (${n} files)`)
+}
+console.log('→ assets/data.js 생성 완료')

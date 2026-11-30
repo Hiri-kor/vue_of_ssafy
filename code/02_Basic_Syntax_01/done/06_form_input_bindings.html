@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Input Bindings</title>
+  <style>
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <p>{{ inputText1 }}</p>
+    <input :value="inputText1" @input="onInput" placeholder="한글로 입력해 보세요">
+
+    <p>{{ inputText2 }}</p>
+    <input v-model="inputText2" placeholder="한글로 입력해 보세요">
+
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script>
+    const { createApp, ref } = Vue
+
+    const app = createApp({
+      setup() {
+        const inputText1 = ref('')
+        const inputText2 = ref('')
+        const onInput = function (event) {
+          inputText1.value = event.currentTarget.value
+        }
+
+        return {
+          inputText1,
+          onInput,
+          inputText2
+        }
+      }
+    })
+
+    app.mount('#app')
+  </script>
+</body>
+
+</html>
