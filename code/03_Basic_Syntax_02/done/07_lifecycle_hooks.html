@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lifecycle Hooks</title>
+</head>
+
+<body>
+  <div id="app">
+    <button @click="count++">Add 1</button>
+    <p>Count: {{ count }}</p>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script>
+    const { createApp, ref, onMounted, onUpdated } = Vue
+
+    const app = createApp({
+      setup() {
+        const count = ref(0)
+
+        onMounted(() => {
+          console.log('mounted')
+        })
+
+        onUpdated(() => {
+          console.log('updated! count:', count.value)
+        })
+
+        // 비동기적으로 작성한 lifecycle hook 예시
+        // setTimeout(() => {
+        //   onMounted(() => {
+        //     console.log('이 코드는 실행되지 않습니다!')
+        //   })
+        // }, 100)
+
+        return {
+          count,
+        }
+      },
+    })
+
+    app.mount('#app')
+
+  </script>
+</body>
+
+</html>

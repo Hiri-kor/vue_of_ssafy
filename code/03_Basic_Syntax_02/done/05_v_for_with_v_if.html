@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>v-for with v-if</title>
+</head>
+
+<body>
+  <div id="app">
+    <!-- [Bad] v-for with v-if -->
+    <!-- 주석을 풀고 실행하면 에러 발생 => 아래 [Good] 예시까지 화면 전체가 그려지지 않음 -->
+    <!-- <ul>
+      <li v-for="todo in todos" v-if="!todo.isCompleted" :key="todo.id">
+        {{ todo.name }}
+      </li>
+    </ul> -->
+
+    <!-- [Good] v-for with v-if (computed)-->
+    <ul>
+      <li v-for="todo in incompleteTodos" :key="todo.id">
+        {{ todo.name }}
+      </li>
+    </ul>
+
+    <!-- [Good] v-for with v-if -->
+    <ul>
+      <template v-for="todo in todos" :key="todo.id">
+        <li v-if="!todo.isCompleted">
+          {{ todo.name }}
+        </li>
+      </template>
+    </ul>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script>
+    const { createApp, ref, computed } = Vue
+
+    const app = createApp({
+      setup() {
+        let id = 0
+
+        const todos = ref([
+          { id: id++, name: '복습', isCompleted: true },
+          { id: id++, name: '예습', isCompleted: false },
+          { id: id++, name: '저녁식사', isCompleted: true },
+          { id: id++, name: '노래방', isCompleted: false }
+        ])
+
+        const incompleteTodos = computed(() => {
+          return todos.value.filter((todo) => !todo.isCompleted)
+        })
+
+        return {
+          todos,
+          incompleteTodos
+        }
+      }
+    })
+
+    app.mount('#app')
+  </script>
+</body>
+
+</html>
