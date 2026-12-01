@@ -94,6 +94,8 @@ SFC는 하나의 `.vue` 파일 안에 컴포넌트의 HTML, JavaScript, CSS 코�
 
 결과 (localhost:5173): 빨간 글씨 `Hello World!`
 
+::: code MyComponent.vue
+
 ## SFC 구성요소
 
 ### SFC 구성요소
@@ -523,10 +525,14 @@ components
 - 다른 하위 컴포넌트들을 포함
 - 애플리케이션 전체의 레이아웃과 공통적인 요소를 정의
 
+::: code App
+
 ### 2.4 src/main.js
 
 - Vue 애플리케이션을 초기화하고, `App.vue`를 DOM에 마운트하는 시작점
 - 필요한 라이브러리를 import 하고 전역 설정을 수행
+
+::: code main
 
 ### 3. index.html
 
@@ -739,7 +745,9 @@ import MyComponent from '@/components/MyComponent.vue'
 
 DevTools: `<App>` → `<MyComponent>` → `<MyComponentItem>` × 3
 
-::: code MyComponent
+::: code vue-project/src/components/MyComponent.vue
+
+::: code MyComponentItem
 
 ### Component 이름 지정 스타일 가이드
 
@@ -834,9 +842,12 @@ const input = useTemplateRef('my-input')
 
 onMounted(() => {
   console.log(input.value) // <input>
+  input.value.focus()
 })
 </script>
 ```
+
+::: code TemplateRefInput
 
 ## 추가 주제: Composition API & Options API
 
@@ -974,6 +985,8 @@ div {
 ```
 
 결과: `App.vue`(검정) / `MyComponent`(빨강)
+
+::: code App
 
 ::: note
 scoped를 붙이면 Vue가 요소에 `data-v-xxxx` 속성을 붙이고, 선택자도 `div[data-v-xxxx]`로 바꿈 ➔ 개발자 도구 Elements 탭에서 직접 확인
