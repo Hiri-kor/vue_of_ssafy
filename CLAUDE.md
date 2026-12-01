@@ -19,9 +19,21 @@ SSAFY 16기 Python 트랙 Vue 강의 학습 노트 정적 사이트. 프레임�
 ## 작업 기록
 - 2026-12-01: `03_Basic_Syntax_02`, `04_Single_File_Components`(Vite 프로젝트 `vue-project/` 포함) 코드 추가,
   data.js 재빌드 후 커밋 (3e34a74). 빌드 결과: 01~04 코드 연결됨, 05·06은 코드 없음.
+- 2026-12-01: 04 노트에 `::: code` 연결 지점 보강 (c88f0f7). 연결 현황:
+  - SFC 파일 예시 → `MyComponent.vue` (04 폴더 루트의 Hello World 예시)
+  - 2.3 src/App.vue, CSS scoped 스타일 전파(2/2) → `App` (vue-project/src/App.vue)
+  - 2.4 src/main.js → `main`
+  - 추가 하위 컴포넌트 등록 후 활용 → `vue-project/src/components/MyComponent.vue`, `MyComponentItem`
+  - 직접 DOM 엘리먼트 접근 → `TemplateRefInput` (본문 예시에 `input.value.focus()` 추가해 실제 파일과 맞춤)
+  - 주의: `MyComponent.vue`가 루트와 vue-project 안에 2개 있음. 이름만 쓰면 정렬상 루트 파일이 먼저 잡히므로
+    vue-project 쪽은 반드시 경로로 지정
 
 ## 남은 일 / 참고
 - 05 Component State Flow(12/02), 06 Vue Router(12/03) 강의 코드는 아직 없음 → 강의 후 위 절차대로 추가
-- `content/04-single-file-components.md`의 `::: code` 연결 지점이 1개뿐 — SFC 코드(MyComponent, MyComponentItem,
-  TemplateRefInput)를 본문에 더 연결할 여지 있음 (사용자 요청 시에만)
+- **12/02 수업 때 강의 코드 수정본이 올라올 수 있음.** 수정본을 받으면:
+  1. 해당 `code/` 폴더를 수정본으로 교체하고 `git diff --stat`으로 바뀐 파일 확인
+  2. 파일 이름이 바뀌거나 삭제·추가됐으면 노트의 `::: code` 연결이 깨지지 않았는지 확인
+     (특히 04 노트는 `vue-project/src/components/MyComponent.vue`처럼 경로로 지정한 곳이 있음)
+  3. 본문 코드 블록이 실제 파일과 어긋나면 사용자에게 알리고 맞출지 물어보기
+  4. `node scripts/build.mjs` 재빌드 → 커밋 → push
 - 커밋 메시지에 Claude 귀속 줄(Co-Authored-By 등) 넣지 않기
