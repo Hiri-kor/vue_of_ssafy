@@ -269,6 +269,16 @@
 
   /* ---------- 사이드바 ---------- */
   function renderSidebar(current) {
+    const lecList = `<ul class="lec-list">
+        ${lectures.map((l) => {
+          const p = progress(l)
+          return `<li><a href="#/${l.id}" class="${current === l.id ? 'active' : ''}">
+            <span class="lec-no">${String(l.no).padStart(2, '0')}</span>
+            <span class="lec-name">${esc(l.title)}<small>${dateLabel(l)} · ${hasCode(l) ? '코드 있음' : '코드 예정'}</small></span>
+            <span class="ring" style="--p:${p.total ? (p.done / p.total) * 100 : 0}"></span>
+          </a></li>`
+        }).join('')}
+      </ul>`
     $('#sidebar').innerHTML = `
       ${EXAM ? `<div class="side-title">시험 대비</div>
       <ul class="lec-list exam-nav">
@@ -278,18 +288,19 @@
           <span></span>
         </a></li>
       </ul>` : ''}
-      <div class="side-title">강의 목록</div>
-      <ul class="lec-list">
-        ${lectures.map((l) => {
-          const p = progress(l)
-          return `<li><a href="#/${l.id}" class="${current === l.id ? 'active' : ''}">
-            <span class="lec-no">${String(l.no).padStart(2, '0')}</span>
-            <span class="lec-name">${esc(l.title)}<small>${dateLabel(l)} · ${hasCode(l) ? '코드 있음' : '코드 예정'}</small></span>
-            <span class="ring" style="--p:${p.total ? (p.done / p.total) * 100 : 0}"></span>
-          </a></li>`
-        }).join('')}
-      </ul>
+      ${current
+        // 시험 대비·강의 노트: 오른쪽 목차가 숨는 좁은 화면(핸드폰 등)에서는 이 자리에 페이지 목차를 보여주고 강의 목록은 접어 둠
+        ? `<nav class="side-toc" id="side-toc"></nav>
+          <div class="lec-full"><div class="side-title">강의 목록</div>${lecList}</div>
+          <details class="lec-fold"><summary class="side-title">강의 목록</summary>${lecList}</details>`
+        : `<div class="side-title">강의 목록</div>${lecList}`}
       <div class="side-foot">빌드: ${new Date(DATA.builtAt).toLocaleString('ko-KR')}</div>`
+    syncSideToc()
+  }
+  // 사이드바 목차 = 오른쪽 목차 복사본 (학습 완료 체크로 사이드바를 다시 그릴 때도 유지)
+  function syncSideToc() {
+    const st = $('#side-toc')
+    if (st) st.innerHTML = $('#toc').innerHTML
   }
 
   /* ---------- 홈 ---------- */
@@ -407,6 +418,7 @@
     const tocItems = [...h2s.map((h) => ({ id: h.id, t: h.textContent, lvl: 2 })), { id: '강의-코드-전체', t: '강의 코드', lvl: 2 }]
     $('#toc').innerHTML = `<div class="side-title">이 페이지</div><ul>${tocItems.map((i) =>
       `<li><a href="#/${lec.id}/${i.id}" class="${doneSet.has(i.id) ? 'done' : ''}">${esc(i.t)}</a></li>`).join('')}</ul>`
+    syncSideToc()
 
     spy()
     if (anchor) {
@@ -495,11 +507,10 @@
   let observer
   function spy() {
     observer?.disconnect()
-    const links = $$('#toc a')
     observer = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return
-        links.forEach((a) => a.classList.toggle('cur', a.getAttribute('href').endsWith('/' + e.target.id)))
+        $$('#toc a, #side-toc a').forEach((a) => a.classList.toggle('cur', a.getAttribute('href').endsWith('/' + e.target.id)))
       })
     }, { rootMargin: '-80px 0px -70% 0px' })
     $$('#article h2, #all-code h2').forEach((h) => observer.observe(h))
@@ -569,6 +580,9 @@
       ? `<div class="side-title">이 페이지</div><ul>${h2s.map((h) =>
         `<li><a href="#/exam/${page.id}/${h.id}">${esc(h.textContent)}</a></li>`).join('')}</ul>`
       : ''
+    // 좁은 화면용 사이드바 목차 (목차가 없는 페이지면 강의 목록을 펼쳐 둠)
+    syncSideToc()
+    $('.lec-fold').open = !h2s.length
     spy()
     if (anchor) {
       const el = document.getElementById(decodeURIComponent(anchor))
@@ -627,6 +641,16 @@
   })
 
   $('#menu-btn').onclick = () => document.body.classList.toggle('menu-open')
+  // 사이드바 목차(좁은 화면): 누르면 메뉴를 닫고, 이미 같은 주소면 hashchange가 없으니 직접 스크롤
+  $('#sidebar').addEventListener('click', (e) => {
+    const a = e.target.closest('#side-toc a')
+    if (!a) return
+    document.body.classList.remove('menu-open')
+    if (a.getAttribute('href') === location.hash) {
+      e.preventDefault()
+      document.getElementById(decodeURIComponent(location.hash.split('/').pop()))?.scrollIntoView({ behavior: 'smooth' })
+    }
+  })
   $('#theme-btn').onclick = () => {
     const dark = document.documentElement.dataset.theme !== 'dark'
     document.documentElement.dataset.theme = dark ? 'dark' : ''

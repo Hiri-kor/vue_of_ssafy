@@ -113,13 +113,23 @@ code, pre { font-family: 'JetBrains Mono', 'D2Coding', Consolas, monospace; font
 }
 .side-foot { margin: 20px 8px 0; font-size: 0.72rem; color: var(--muted); }
 
-.toc ul { list-style: none; padding: 0; margin: 0; border-left: 1px solid var(--line); }
-.toc a {
+.toc ul, .side-toc ul { list-style: none; padding: 0; margin: 0; border-left: 1px solid var(--line); }
+.toc a, .side-toc a {
   display: block; padding: 4px 12px; margin-left: -1px;
   border-left: 2px solid transparent; color: var(--muted); font-size: 0.84rem; line-height: 1.45;
 }
-.toc a:hover { color: var(--ink); text-decoration: none; }
-.toc a.cur { color: var(--accent-ink); border-left-color: var(--accent); font-weight: 600; }
+.toc a:hover, .side-toc a:hover { color: var(--ink); text-decoration: none; }
+.toc a.cur, .side-toc a.cur { color: var(--accent-ink); border-left-color: var(--accent); font-weight: 600; }
+/* 시험 대비·강의 노트 사이드바: 넓은 화면은 강의 목록 그대로, 좁은 화면(오른쪽 목차가 숨을 때)은 페이지 목차 + 접힌 강의 목록 */
+.side-toc, .lec-fold { display: none; }
+.side-toc { margin: 20px 0 0 8px; }
+.side-toc .side-title { margin-left: 0; }
+.side-toc a { padding: 7px 12px; font-size: 0.9rem; }
+.lec-fold { margin-top: 22px; }
+.lec-fold summary { cursor: pointer; list-style: none; padding: 6px 0; }
+.lec-fold summary::-webkit-details-marker { display: none; }
+.lec-fold summary::before { content: '▸ '; }
+.lec-fold[open] summary::before { content: '▾ '; }
 .toc a.done::after { content: ' ✓'; color: var(--accent); }
 
 .main { padding: 32px 48px 80px; min-width: 0; }
@@ -260,6 +270,8 @@ pre:hover .copy { opacity: 1; }
 @media (max-width: 1180px) {
   .layout { grid-template-columns: 240px minmax(0, 1fr); }
   .toc { display: none; }
+  .side-toc:not(:empty), .lec-fold { display: block; }
+  .lec-full { display: none; }
 }
 @media (max-width: 820px) {
   #menu-btn { display: inline-block; }
