@@ -15,47 +15,47 @@ AI 예상 문제 (사이트의 "AI 예상 문제" 탭에 표시되는 파일)
 1. [01] 다음 중 현대 웹이 '무언가를 읽는 곳'에서 '무언가를 하는 곳'으로 변화함에 따라 등장한 동적 대화형 웹사이트를 부르는 용어는?
    a) 정적 문서  b) 웹 애플리케이션  c) 서버 템플릿  d) 마크업 페이지
 2. [01] Vanilla JS만으로 같은 데이터(`username`)를 여러 영역에 출력할 때 발생하는 가장 큰 문제는?
-   a) HTML 파일 생성이 불가능하다  b) 요소 선택과 값 대입 코드가 반복된다  c) 브라우저가 JS를 실행하지 못한다  d) JSON 데이터를 파싱할 수 없다
+   a) HTML 파일 생성이 불가능하다  b) 브라우저가 JS를 실행하지 못한다  c) 요소 선택과 값 대입 코드가 반복된다  d) JSON 데이터를 파싱할 수 없다
 3. [01] SPA와 CSR 조합에서 최초 페이지 로드 이후 사용자가 다른 화면으로 전환할 때 서버가 주로 응답하는 데이터 형식은?
    a) 완성된 HTML 문서  b) CSS 스타일시트  c) JSON 데이터  d) Python 스크립트
 4. [01] 다음 중 기존 Django(MPA + SSR) 방식과 비교한 Vue(SPA + CSR) 방식의 강점으로 올바른 것은?
-   a) 첫 화면 로딩 속도가 항상 빠르다  b) 검색 엔진 최적화(SEO)에 유리하다  c) 새로고침 없이 빠른 화면 전환을 제공한다  d) 서버가 모든 화면을 직접 그린다
+   a) 첫 화면 로딩 속도가 항상 빠르다  b) 새로고침 없이 빠른 화면 전환을 제공한다  c) 검색 엔진 최적화(SEO)에 유리하다  d) 서버가 모든 화면을 직접 그린다
 5. [01] CSR 방식에서 초기 로딩 속도가 느려질 수 있는 직접적인 이유는?
-   a) 서버가 매번 전체 HTML을 생성하기 때문이다  b) JS 다운로드와 구문 분석 및 실행이 끝나야 렌더링되기 때문이다  c) 브라우저가 CSS 파일을 캐시하지 않기 때문이다  d) 한 번에 여러 개의 HTML 파일을 받아오기 때문이다
+   a) JS 다운로드와 구문 분석 및 실행이 끝나야 렌더링되기 때문이다  b) 서버가 매번 전체 HTML을 생성하기 때문이다  c) 브라우저가 CSS 파일을 캐시하지 않기 때문이다  d) 한 번에 여러 개의 HTML 파일을 받아오기 때문이다
 6. [01] Vue가 제공하는 두 가지 핵심 기능인 '선언적 렌더링'과 '반응성'의 흐름으로 올바른 것은?
    a) DOM을 직접 수정하면 상태가 자동 변경된다  b) 상태가 변경되면 Vue가 감지해 DOM을 자동 갱신한다  c) 서버가 DOM을 계산해 브라우저에 전달한다  d) 개발자가 매번 `querySelector`로 화면을 다시 그린다
 7. [01] 다음 중 Vue의 공식 지원 및 버전 정보로 올바른 것은?
-   a) Vue 2는 현재도 공식 지원이 유지되고 있다  b) Vue는 Google이 2020년에 처음 발표했다  c) Vue 2는 2023년 12월 31일에 지원이 종료되었다  d) Vue 3는 CDN 방식만 지원한다
+   a) Vue 2는 2023년 12월 31일에 지원이 종료되었다  b) Vue는 Google이 2020년에 처음 발표했다  c) Vue 2는 현재도 공식 지원이 유지되고 있다  d) Vue 3는 CDN 방식만 지원한다
 8. [01] 컴포넌트 기반 아키텍처에서 Vue 애플리케이션의 전체 컴포넌트가 자연스럽게 이루는 구조는?
-   a) 선형 배열 구조  b) 중첩된 트리 구조  c) 단방향 큐 구조  d) 순환 그래프 구조
+   a) 중첩된 트리 구조  b) 선형 배열 구조  c) 단방향 큐 구조  d) 순환 그래프 구조
 9. [01] CDN 방식으로 Vue를 사용할 때 `const { createApp } = Vue` 코드에서 사용하는 JavaScript 문법은?
-   a) 전개 구문  b) 구조분해할당  c) 나머지 매개변수  d) 화살표 함수
+   a) 전개 구문  b) 화살표 함수  c) 나머지 매개변수  d) 구조분해할당
 10. [01] `createApp()` 함수에 인자로 전달되는 객체의 역할은?
-    a) HTTP 요청 설정 객체  b) 최상위(Root) 컴포넌트  c) CSS 스타일 정의 객체  d) 브라우저 히스토리 객체
+    a) HTTP 요청 설정 객체  b) CSS 스타일 정의 객체  c) 최상위(Root) 컴포넌트  d) 브라우저 히스토리 객체
 11. [01] 하나의 Vue 애플리케이션 인스턴스에 대해 `app.mount()` 메서드를 호출할 수 있는 횟수는?
-    a) 한 번만 호출할 수 있다  b) 필요한 만큼 여러 번 호출할 수 있다  c) 컴포넌트 개수만큼 호출해야 한다  d) 호출하지 않아도 자동 연결된다
+    a) 호출하지 않아도 자동 연결된다  b) 필요한 만큼 여러 번 호출할 수 있다  c) 컴포넌트 개수만큼 호출해야 한다  d) 한 번만 호출할 수 있다
 12. [01] `setup()` 함수 안에서 선언한 반응형 변수를 `return` 객체에 포함하지 않고 템플릿에서 사용하면 어떤 결과가 나타나는가?
-    a) 자동으로 전역 변수로 등록되어 정상 출력된다  b) 화면에 표시되지 않고 콘솔에 경고가 뜬다  c) 브라우저가 자동으로 페이지를 새로고침한다  d) 변수 이름 문자열이 그대로 출력된다
+    a) 자동으로 전역 변수로 등록되어 정상 출력된다  b) 변수 이름 문자열이 그대로 출력된다  c) 브라우저가 자동으로 페이지를 새로고침한다  d) 화면에 표시되지 않고 콘솔에 경고가 뜬다
 13. [01] `const count = ref(0)`으로 선언한 반응형 변수를 `setup()` 내부에서 1 증가시키는 올바른 코드는?
-    a) `count++`  b) `count.data++`  c) `count.value++`  d) `ref(count)++`
+    a) `count++`  b) `count.value++`  c) `count.data++`  d) `ref(count)++`
 14. [01] `ref()` 함수의 인자로 전달할 수 있는 데이터 타입으로 올바른 것은?
     a) 숫자와 문자열만 가능하다  b) 객체와 배열만 가능하다  c) 불리언 값만 가능하다  d) 어떠한 타입도 가능하다
 15. [01] 템플릿에서 `ref` 변수를 `{{ message }}`처럼 `.value` 없이 사용할 수 있는 이유는?
-    a) 템플릿에서 자동으로 언래핑되기 때문이다  b) `ref`가 문자열로 자동 변환되기 때문이다  c) `mount()`가 `.value` 속성을 삭제하기 때문이다  d) 콧수염 구문이 객체의 모든 키를 출력하기 때문이다
+    a) 콧수염 구문이 객체의 모든 키를 출력하기 때문이다  b) `ref`가 문자열로 자동 변환되기 때문이다  c) `mount()`가 `.value` 속성을 삭제하기 때문이다  d) 템플릿에서 자동으로 언래핑되기 때문이다
 16. [01] `const message = ref('abc')`일 때 템플릿의 `<h1>{{ message.split('').reverse().join('') }}</h1>`가 화면에 출력하는 결과는?
-    a) `abc`  b) `cba`  c) `['c', 'b', 'a']`  d) 문법 오류 발생
+    a) `cba`  b) `abc`  c) `['c', 'b', 'a']`  d) 문법 오류 발생
 17. [01] `<input type="text" v-on:input="onInput">`에서 사용자가 입력한 값을 `onInput(event)` 함수 내부에서 `username` ref에 반영하는 올바른 코드는?
-    a) `username = event.target.value`  b) `username.value = event.target.value`  c) `username.text = event.value`  d) `username.value = event.textContent`
+    a) `username = event.target.value`  b) `username.text = event.value`  c) `username.value = event.target.value`  d) `username.value = event.textContent`
 18. [01] 다음 중 CDN 방식과 NPM(Vite) 방식의 비교로 올바른 것은?
-    a) CDN 방식은 Node 설치가 필수이다  b) NPM 방식은 `.html` 파일 하나로만 구성된다  c) CDN 방식은 `<script>` 한 줄로 준비할 수 있다  d) NPM 방식은 컴포넌트 기능을 사용할 수 없다
+    a) CDN 방식은 Node 설치가 필수이다  b) CDN 방식은 `<script>` 한 줄로 준비할 수 있다  c) NPM 방식은 `.html` 파일 하나로만 구성된다  d) NPM 방식은 컴포넌트 기능을 사용할 수 없다
 19. [01] 다음 중 SPA의 작동 원리에 해당하지 않는 것은?
-    a) 최초 로드 시 주요 리소스를 다운로드한다  b) 필요한 데이터만 비동기적으로 서버에서 받아온다  c) 화면의 필요한 부분만 동적으로 갱신한다  d) 메뉴를 클릭할 때마다 새 HTML 문서를 요청한다
+    a) 메뉴를 클릭할 때마다 새 HTML 문서를 요청한다  b) 필요한 데이터만 비동기적으로 서버에서 받아온다  c) 화면의 필요한 부분만 동적으로 갱신한다  d) 최초 로드 시 주요 리소스를 다운로드한다
 20. [01] Vue와 연동할 Django 백엔드가 HTML 대신 JSON 데이터만 응답하도록 변경할 때 사용하는 기술로 노트에 언급된 것은?
-    a) Django Template  b) DRF  c) SQLite  d) Jinja2
+    a) Django Template  b) SQLite  c) DRF  d) Jinja2
 
 <details><summary>정답 및 해설</summary>
 
-**1.** b) 웹 애플리케이션 **2.** b) 요소 선택과 값 대입 코드가 반복된다 **3.** c) JSON 데이터 **4.** c) 새로고침 없이 빠른 화면 전환을 제공한다 **5.** b) JS 다운로드와 구문 분석 및 실행이 끝나야 렌더링되기 때문이다 **6.** b) 상태가 변경되면 Vue가 감지해 DOM을 자동 갱신한다 **7.** c) Vue 2는 2023년 12월 31일에 지원이 종료되었다 **8.** b) 중첩된 트리 구조 **9.** b) 구조분해할당 **10.** b) 최상위(Root) 컴포넌트 **11.** a) 한 번만 호출할 수 있다 **12.** b) 화면에 표시되지 않고 콘솔에 경고가 뜬다 **13.** c) `count.value++` **14.** d) 어떠한 타입도 가능하다 **15.** a) 템플릿에서 자동으로 언래핑되기 때문이다 **16.** b) `cba` **17.** b) `username.value = event.target.value` **18.** c) CDN 방식은 `<script>` 한 줄로 준비할 수 있다 **19.** d) 메뉴를 클릭할 때마다 새 HTML 문서를 요청한다 **20.** b) DRF
+**1.** b) 웹 애플리케이션 **2.** c) 요소 선택과 값 대입 코드가 반복된다 **3.** c) JSON 데이터 **4.** b) 새로고침 없이 빠른 화면 전환을 제공한다 **5.** a) JS 다운로드와 구문 분석 및 실행이 끝나야 렌더링되기 때문이다 **6.** b) 상태가 변경되면 Vue가 감지해 DOM을 자동 갱신한다 **7.** a) Vue 2는 2023년 12월 31일에 지원이 종료되었다 **8.** a) 중첩된 트리 구조 **9.** d) 구조분해할당 **10.** c) 최상위(Root) 컴포넌트 **11.** d) 한 번만 호출할 수 있다 **12.** d) 화면에 표시되지 않고 콘솔에 경고가 뜬다 **13.** b) `count.value++` **14.** d) 어떠한 타입도 가능하다 **15.** d) 템플릿에서 자동으로 언래핑되기 때문이다 **16.** a) `cba` **17.** c) `username.value = event.target.value` **18.** b) CDN 방식은 `<script>` 한 줄로 준비할 수 있다 **19.** a) 메뉴를 클릭할 때마다 새 HTML 문서를 요청한다 **20.** c) DRF
 
 1. 현대의 복잡하고 동적인 대화형 웹사이트를 웹 애플리케이션(web applications)이라고 부릅니다.
 2. Vanilla JS만 사용하면 출력 위치마다 `querySelector`로 요소를 찾고 `textContent`를 대입하는 코드가 반복됩니다.
@@ -85,57 +85,57 @@ AI 예상 문제 (사이트의 "AI 예상 문제" 탭에 표시되는 파일)
 21. [02] `const rawHtml = ref('<span style="color:red">Red</span>')`를 실제 빨간색 `<span>` 요소로 렌더링하기 위해 사용하는 디렉티브는?
     a) `v-text`  b) `v-bind`  c) `v-html`  d) `v-model`
 22. [02] 사용자 입력값에 `v-html` 디렉티브를 절대 사용하면 안 되는 이유로 가장 적절한 것은?
-    a) CSS 스타일이 적용되지 않기 때문이다  b) XSS 공격 위험이 있기 때문이다  c) 문자열 길이가 제한되기 때문이다  d) 반응성이 동작하지 않기 때문이다
+    a) CSS 스타일이 적용되지 않기 때문이다  b) 반응성이 동작하지 않기 때문이다  c) 문자열 길이가 제한되기 때문이다  d) XSS 공격 위험이 있기 때문이다
 23. [02] `<div v-bind:id="dynamicId"></div>`에서 `dynamicId`의 값이 `null` 또는 `undefined`일 때 렌더링되는 결과는?
-    a) `<div id="null"></div>`  b) `<div id=""></div>`  c) `<div></div>`  d) 에러가 발생해 렌더링이 중단된다
+    a) `<div id="null"></div>`  b) `<div></div>`  c) `<div id=""></div>`  d) 에러가 발생해 렌더링이 중단된다
 24. [02] 다음 중 Vue 템플릿의 콧수염 구문(`{{ }}`) 안에서 정상적으로 작동하는 코드는?
-    a) `{{ const a = 1 }}`  b) `{{ if (ok) { return msg } }}`  c) `{{ ok ? 'YES' : 'NO' }}`  d) `{{ let x = number + 1 }}`
+    a) `{{ const a = 1 }}`  b) `{{ if (ok) { return msg } }}`  c) `{{ let x = number + 1 }}`  d) `{{ ok ? 'YES' : 'NO' }}`
 25. [02] 다음 중 속성 값에 단일 JavaScript 표현식뿐 아니라 문장(statement)도 작성할 수 있는 예외 디렉티브에 해당하는 것은?
-    a) `v-bind`  b) `v-if`  c) `v-on`  d) `v-show`
+    a) `v-on`  b) `v-if`  c) `v-bind`  d) `v-show`
 26. [02] 디렉티브 전체 구문 `v-on:submit.prevent="onSubmit"`에서 `submit`에 해당하는 구성 요소는?
-    a) Name  b) Argument  c) Modifiers  d) Value
+    a) Argument  b) Name  c) Modifiers  d) Value
 27. [02] Vue 3.4 이상에서 `<img :src="src">`와 동일하게 동작하는 축약 표기는?
-    a) `<img :src>`  b) `<img src:>`  c) `<img ::src>`  d) `<img :="src">`
+    a) `<img src:>`  b) `<img :src>`  c) `<img ::src>`  d) `<img :="src">`
 28. [02] HTML 파일에 템플릿을 직접 작성할 때 동적 인자 `:[dynamicAttr]="value"`에서 주의해야 할 규칙은?
-    a) 대괄호 안은 반드시 대문자로 작성한다  b) 대괄호 안은 반드시 소문자로 작성한다  c) 대괄호 안에 따옴표를 반드시 넣는다  d) 대괄호 안에 띄어쓰기를 반드시 넣는다
+    a) 대괄호 안은 반드시 대문자로 작성한다  b) 대괄호 안에 띄어쓰기를 반드시 넣는다  c) 대괄호 안에 따옴표를 반드시 넣는다  d) 대괄호 안은 반드시 소문자로 작성한다
 29. [02] 동적 인자 `:[key]="myValue"`에서 `key`의 값이 `null`로 평가될 때 발생하는 동작은?
     a) `null="myValue"` 속성이 추가된다  b) 해당 속성이나 이벤트 리스너가 제거된다  c) 컴파일 에러가 발생한다  d) 기본 속성 `id`로 대체된다
 30. [02] `isActive`가 `false`, `hasInfo`가 `true`일 때 `<div class="static" :class="{ active: isActive, 'text-primary': hasInfo }">Text</div>`의 렌더링 결과는?
-    a) `<div class="active text-primary">Text</div>`  b) `<div class="static text-primary">Text</div>`  c) `<div class="static active">Text</div>`  d) `<div class="text-primary">Text</div>`
+    a) `<div class="active text-primary">Text</div>`  b) `<div class="text-primary">Text</div>`  c) `<div class="static active">Text</div>`  d) `<div class="static text-primary">Text</div>`
 31. [02] `activeClass = ref('active')`, `infoClass = ref('text-primary')`일 때 `<div :class="[activeClass, infoClass]">Text</div>`의 결과는?
-    a) `<div class="activeClass infoClass">Text</div>`  b) `<div class="active text-primary">Text</div>`  c) `<div class="active,text-primary">Text</div>`  d) `<div class="[active, text-primary]">Text</div>`
+    a) `<div class="activeClass infoClass">Text</div>`  b) `<div class="active,text-primary">Text</div>`  c) `<div class="active text-primary">Text</div>`  d) `<div class="[active, text-primary]">Text</div>`
 32. [02] `:style` 객체 바인딩에서 CSS 속성 이름을 작성할 때 Vue에서 권장하는 표기법은?
-    a) PascalCase  b) SNAKE_CASE  c) camelCase  d) dot.case
+    a) PascalCase  b) SNAKE_CASE  c) dot.case  d) camelCase
 33. [02] `styleObj = ref({ color: 'crimson', fontSize: '50px' })`와 `styleObj2 = ref({ color: 'blue', border: '1px solid black' })`를 `<div :style="[styleObj, styleObj2]">`로 바인딩했을 때 최종 `color` 값은?
-    a) `crimson`  b) `blue`  c) `crimson blue`  d) 적용되지 않음
+    a) `crimson`  b) 적용되지 않음  c) `crimson blue`  d) `blue`
 34. [02] `<button @click="myFunc">Hello</button>`처럼 괄호 없이 메서드 핸들러를 연결했을 때 `myFunc`의 첫 번째 인자로 자동 전달되는 것은?
-    a) 컴포넌트 인스턴스  b) DOM `event` 객체  c) 버튼의 텍스트 문자열  d) `undefined`
+    a) DOM `event` 객체  b) 컴포넌트 인스턴스  c) 버튼의 텍스트 문자열  d) `undefined`
 35. [02] `event` 객체에서 이벤트 리스너가 실제로 부착된 요소를 가리키는 속성은?
-    a) `event.target`  b) `event.currentTarget`  c) `event.source`  d) `event.element`
+    a) `event.currentTarget`  b) `event.target`  c) `event.source`  d) `event.element`
 36. [02] 인라인 핸들러에서 사용자 지정 인자와 DOM 이벤트 객체를 함께 전달할 때 `$event`의 위치 규칙으로 올바른 것은?
     a) 반드시 첫 번째 인자로만 전달해야 한다  b) 반드시 마지막 인자로만 전달해야 한다  c) 전달하는 위치는 상관없다  d) 두 개 이상의 사용자 인자와는 함께 쓸 수 없다
 37. [02] `@click.prevent.self`와 `@click.self.prevent`의 동작 차이로 올바른 것은?
-    a) 두 코드는 완전히 동일하게 동작한다  b) `.prevent.self`는 자기 자신과 자식 요소 클릭의 기본 동작까지 막는다  c) `.self.prevent`는 모든 자식 요소의 기본 동작을 막는다  d) 수식어는 체이닝할 수 없어 둘 다 오류가 난다
+    a) `.prevent.self`는 자기 자신과 자식 요소 클릭의 기본 동작까지 막는다  b) 두 코드는 완전히 동일하게 동작한다  c) `.self.prevent`는 모든 자식 요소의 기본 동작을 막는다  d) 수식어는 체이닝할 수 없어 둘 다 오류가 난다
 38. [02] `<div @click="outer"><a @click.prevent="onLink" href="https://google.com">Link</a></div>`에서 `<a>` 태그를 클릭했을 때 콘솔 출력과 페이지 이동 결과는?
     a) `onLink`만 출력되고 이동하지 않는다  b) `onLink`, `outer` 순서로 출력되고 이동하지 않는다  c) `outer`, `onLink` 순서로 출력되고 이동한다  d) 아무것도 출력되지 않고 이동하지 않는다
 39. [02] `<textarea>`에서 `Ctrl + Enter`를 눌렀을 때만 `submitComment`를 실행하는 올바른 코드는?
-    a) `@keydown.ctrl+enter="submitComment"`  b) `@keydown.ctrl.enter="submitComment"`  c) `@keyup:ctrl.enter="submitComment"`  d) `@keypress.ctrl-enter="submitComment"`
+    a) `@keydown.ctrl+enter="submitComment"`  b) `@keyup:ctrl.enter="submitComment"`  c) `@keydown.ctrl.enter="submitComment"`  d) `@keypress.ctrl-enter="submitComment"`
 40. [02] 이벤트 핸들러를 최대 한 번만 실행되도록 제한하는 `v-on` 수식어는?
-    a) `.self`  b) `.only`  c) `.once`  d) `.single`
+    a) `.once`  b) `.only`  c) `.self`  d) `.single`
 41. [02] `<input type="checkbox">`와 `v-model`을 연결할 때 내부적으로 바인딩되는 속성과 감지하는 이벤트의 조합은?
-    a) `value`와 `input`  b) `checked`와 `change`  c) `value`와 `change`  d) `selected`와 `input`
+    a) `checked`와 `change`  b) `value`와 `input`  c) `value`와 `change`  d) `selected`와 `input`
 42. [02] 여러 개의 체크박스를 하나의 `v-model="checkedNames"`에 연결해 선택된 항목들을 모으려 할 때 `checkedNames`의 초기값으로 올바른 것은?
     a) `ref(false)`  b) `ref('')`  c) `ref([])`  d) `ref({})`
 43. [02] `<select v-model="selected">`에서 `selected`의 초기값이 어떤 `<option>`의 값과도 일치하지 않을 때 렌더링 상태는?
-    a) 첫 번째 `<option>`이 자동 선택된다  b) 마지막 `<option>`이 자동 선택된다  c) 선택되지 않은(unselected) 상태로 렌더링된다  d) 콘솔 에러가 발생한다
+    a) 첫 번째 `<option>`이 자동 선택된다  b) 선택되지 않은(unselected) 상태로 렌더링된다  c) 마지막 `<option>`이 자동 선택된다  d) 콘솔 에러가 발생한다
 44. [02] 한글 입력 중 검색창 자동완성처럼 글자를 조합하는 도중에도 한 글자마다 즉시 반응해야 할 때 적합한 방식은?
-    a) `v-model` 기본 사용  b) `v-model.lazy` 사용  c) `v-bind`와 `v-on`을 함께 사용  d) `v-html` 사용
+    a) `v-model` 기본 사용  b) `v-bind`와 `v-on`을 함께 사용  c) `v-model.lazy` 사용  d) `v-html` 사용
 45. [02] `v-model` 수식어 중 입력을 마치고 포커스를 옮기는 `change` 시점에 데이터를 반영하는 수식어는?
     a) `.trim`  b) `.number`  c) `.lazy`  d) `.defer`
 
 <details><summary>정답 및 해설</summary>
 
-**21.** c) `v-html` **22.** b) XSS 공격 위험이 있기 때문이다 **23.** c) `<div></div>` **24.** c) `{{ ok ? 'YES' : 'NO' }}` **25.** c) `v-on` **26.** b) Argument **27.** a) `<img :src>` **28.** b) 대괄호 안은 반드시 소문자로 작성한다 **29.** b) 해당 속성이나 이벤트 리스너가 제거된다 **30.** b) `<div class="static text-primary">Text</div>` **31.** b) `<div class="active text-primary">Text</div>` **32.** c) camelCase **33.** b) `blue` **34.** b) DOM `event` 객체 **35.** b) `event.currentTarget` **36.** c) 전달하는 위치는 상관없다 **37.** b) `.prevent.self`는 자기 자신과 자식 요소 클릭의 기본 동작까지 막는다 **38.** b) `onLink`, `outer` 순서로 출력되고 이동하지 않는다 **39.** b) `@keydown.ctrl.enter="submitComment"` **40.** c) `.once` **41.** b) `checked`와 `change` **42.** c) `ref([])` **43.** c) 선택되지 않은(unselected) 상태로 렌더링된다 **44.** c) `v-bind`와 `v-on`을 함께 사용 **45.** c) `.lazy`
+**21.** c) `v-html` **22.** d) XSS 공격 위험이 있기 때문이다 **23.** b) `<div></div>` **24.** d) `{{ ok ? 'YES' : 'NO' }}` **25.** a) `v-on` **26.** a) Argument **27.** b) `<img :src>` **28.** d) 대괄호 안은 반드시 소문자로 작성한다 **29.** b) 해당 속성이나 이벤트 리스너가 제거된다 **30.** d) `<div class="static text-primary">Text</div>` **31.** c) `<div class="active text-primary">Text</div>` **32.** d) camelCase **33.** d) `blue` **34.** a) DOM `event` 객체 **35.** a) `event.currentTarget` **36.** c) 전달하는 위치는 상관없다 **37.** a) `.prevent.self`는 자기 자신과 자식 요소 클릭의 기본 동작까지 막는다 **38.** b) `onLink`, `outer` 순서로 출력되고 이동하지 않는다 **39.** c) `@keydown.ctrl.enter="submitComment"` **40.** a) `.once` **41.** a) `checked`와 `change` **42.** c) `ref([])` **43.** b) 선택되지 않은(unselected) 상태로 렌더링된다 **44.** b) `v-bind`와 `v-on`을 함께 사용 **45.** c) `.lazy`
 
 21. 콧수염 구문은 일반 텍스트로 해석하므로 실제 HTML로 출력하려면 `v-html` 디렉티브를 사용해야 합니다.
 22. `v-html`은 전달받은 문자열을 HTML로 그대로 실행하므로 사용자 입력에 쓰면 XSS 공격 위험이 있습니다.
@@ -168,65 +168,65 @@ AI 예상 문제 (사이트의 "AI 예상 문제" 탭에 표시되는 파일)
 ## 객관식 · 03 Basic Syntax 02
 
 46. [03] `computed()` 함수가 반환하는 값의 형태로 올바른 것은?
-    a) 일반 원시 값  b) 계산된 ref(computed ref)  c) 콜백 함수  d) Promise 객체
+    a) 일반 원시 값  b) 콜백 함수  c) 계산된 ref(computed ref)  d) Promise 객체
 47. [03] `todos`에 의존하는 `computed` 속성 `restOfTodos`와 동일 로직의 메서드 `getRestOfTodos()`가 함께 있을 때, `todos`와 무관한 `count`를 증가시켜 화면을 다시 그리면 어떤 일이 발생하는가?
-    a) 둘 다 다시 실행된다  b) `computed`만 다시 실행된다  c) `method`만 다시 실행되고 `computed`는 캐시된 값을 반환한다  d) 둘 다 실행되지 않는다
+    a) 둘 다 다시 실행된다  b) `computed`만 다시 실행된다  c) 둘 다 실행되지 않는다  d) `method`만 다시 실행되고 `computed`는 캐시된 값을 반환한다
 48. [03] 다음 중 `computed` 대신 `method`를 사용해야 하는 상황으로 가장 적절한 것은?
     a) 동일한 의존성을 가진 계산 결과를 템플릿 여러 곳에서 재사용할 때  b) 계산 결과의 캐싱이 필요할 때  c) 계산 과정에서 외부 인자를 전달받아야 할 때  d) 템플릿의 복잡한 삼항 연산식을 줄이고 싶을 때
 49. [03] 템플릿에서 `computed` 속성 `fullName`과 메서드 `getFullName`을 호출하는 올바른 표기는?
-    a) `{{ fullName() }}`, `{{ getFullName }}`  b) `{{ fullName }}`, `{{ getFullName() }}`  c) `{{ fullName.value }}`, `{{ getFullName.value() }}`  d) `{{ fullName }}`, `{{ getFullName }}`
+    a) `{{ fullName }}`, `{{ getFullName() }}`  b) `{{ fullName() }}`, `{{ getFullName }}`  c) `{{ fullName.value }}`, `{{ getFullName.value() }}`  d) `{{ fullName }}`, `{{ getFullName }}`
 50. [03] `<template v-if="isOk"><div>A</div><div>B</div></template>`에서 `isOk`가 `true`일 때 실제 DOM에 렌더링되는 결과는?
-    a) `<template><div>A</div><div>B</div></template>`  b) `<div>A</div><div>B</div>`  c) `<div v-if="true">A</div>`  d) 아무것도 렌더링되지 않는다
+    a) `<div>A</div><div>B</div>`  b) `<template><div>A</div><div>B</div></template>`  c) `<div v-if="true">A</div>`  d) 아무것도 렌더링되지 않는다
 51. [03] `isShow`가 `false`일 때 `<div v-show="isShow">Hello</div>`가 실제 DOM에 렌더링되는 형태는?
-    a) DOM에서 완전히 제거된다  b) `<div style="visibility: hidden;">Hello</div>`  c) `<div style="display: none;">Hello</div>`  d) `<div hidden>Hello</div>`
+    a) DOM에서 완전히 제거된다  b) `<div style="display: none;">Hello</div>`  c) `<div style="visibility: hidden;">Hello</div>`  d) `<div hidden>Hello</div>`
 52. [03] 다음 중 `v-show`에 대한 설명으로 틀린 것은?
-    a) 초기 조건과 관계없이 항상 DOM에 렌더링된다  b) 자주 토글되는 탭 메뉴나 드롭다운에 유리하다  c) `<template>` 요소에 사용할 수 없다  d) `v-else`와 함께 사용할 수 있다
+    a) 초기 조건과 관계없이 항상 DOM에 렌더링된다  b) 자주 토글되는 탭 메뉴나 드롭다운에 유리하다  c) `v-else`와 함께 사용할 수 있다  d) `<template>` 요소에 사용할 수 없다
 53. [03] `v-if`와 `v-show`의 비용 특성을 올바르게 짝지은 것은?
-    a) `v-if`: 초기 비용 높음, 토글 비용 낮음  b) `v-if`: 초기 비용 낮음, 토글 비용 높음  c) `v-show`: 초기 비용 낮음, 토글 비용 높음  d) 둘 다 초기 비용과 토글 비용이 같다
+    a) `v-if`: 초기 비용 높음, 토글 비용 낮음  b) `v-show`: 초기 비용 낮음, 토글 비용 높음  c) `v-if`: 초기 비용 낮음, 토글 비용 높음  d) 둘 다 초기 비용과 토글 비용이 같다
 54. [03] `<div v-for="n in 4">{{ n }}</div>`의 화면 출력 결과는?
     a) `0 1 2 3`  b) `1 2 3 4`  c) `1 2 3 4 5`  d) `0 1 2 3 4`
 55. [03] 객체 `myObj = ref({ name: 'Cathy', age: 30 })`를 `<div v-for="(a, b, c) in myObj">`로 순회할 때 `a`, `b`, `c`에 차례로 들어가는 값은?
-    a) 키, 값, 인덱스  b) 값, 키, 인덱스  c) 인덱스, 키, 값  d) 인덱스, 값, 키
+    a) 값, 키, 인덱스  b) 키, 값, 인덱스  c) 인덱스, 키, 값  d) 인덱스, 값, 키
 56. [03] 중첩된 `v-for`에서 하위 `v-for` 블록의 변수 접근 범위(scope)에 대한 설명으로 올바른 것은?
-    a) 상위 `v-for`의 변수에 접근할 수 없다  b) 상위 `v-for`의 변수에 접근할 수 있다  c) `index`만 접근할 수 있다  d) `props`로 전달해야만 접근할 수 있다
+    a) 상위 `v-for`의 변수에 접근할 수 없다  b) `index`만 접근할 수 있다  c) 상위 `v-for`의 변수에 접근할 수 있다  d) `props`로 전달해야만 접근할 수 있다
 57. [03] `v-for`의 `:key` 속성 값으로 사용해야 하는 데이터 타입은?
-    a) 객체 또는 배열  b) 불리언 또는 함수  c) 숫자(number) 또는 문자열(string)  d) `null` 또는 `undefined`
+    a) 객체 또는 배열  b) 불리언 또는 함수  c) `null` 또는 `undefined`  d) 숫자(number) 또는 문자열(string)
 58. [03] `v-for`에서 배열의 `index`를 `:key`로 사용했을 때 배열의 맨 앞 요소를 `shift()`로 삭제하면 발생할 수 있는 문제는?
-    a) 배열이 삭제되지 않는다  b) 남은 항목의 `<input>` 입력값이나 체크 상태가 엉뚱한 항목에 남을 수 있다  c) 모든 요소가 DOM에서 사라진다  d) 무한 루프에 빠진다
+    a) 배열이 삭제되지 않는다  b) 모든 요소가 DOM에서 사라진다  c) 남은 항목의 `<input>` 입력값이나 체크 상태가 엉뚱한 항목에 남을 수 있다  d) 무한 루프에 빠진다
 59. [03] 다음 중 `v-for`의 `:key`로 권장되는 값과 피해야 할 값이 올바르게 짝지어진 것은?
-    a) 권장: 배열 인덱스 / 피해야 함: UUID  b) 권장: 객체 자체 / 피해야 함: DB 고유 ID  c) 권장: DB 고유 ID / 피해야 함: 배열 인덱스  d) 권장: 난수 / 피해야 함: 문자열 ID
+    a) 권장: DB 고유 ID / 피해야 함: 배열 인덱스  b) 권장: 객체 자체 / 피해야 함: DB 고유 ID  c) 권장: 배열 인덱스 / 피해야 함: UUID  d) 권장: 난수 / 피해야 함: 문자열 ID
 60. [03] Vue 3에서 `<li v-for="todo in todos" v-if="!todo.isCompleted" :key="todo.id">`를 실행할 때 오류가 발생하는 이유는?
-    a) `v-for`가 `v-if`보다 우선순위가 높아 조건이 무시되기 때문이다  b) `v-if`가 `v-for`보다 우선순위가 높아 `todo` 변수에 접근할 수 없기 때문이다  c) `:key`는 `v-if`와 함께 쓸 수 없기 때문이다  d) `<li>` 태그에는 `v-if`를 쓸 수 없기 때문이다
+    a) `v-for`가 `v-if`보다 우선순위가 높아 조건이 무시되기 때문이다  b) `:key`는 `v-if`와 함께 쓸 수 없기 때문이다  c) `v-if`가 `v-for`보다 우선순위가 높아 `todo` 변수에 접근할 수 없기 때문이다  d) `<li>` 태그에는 `v-if`를 쓸 수 없기 때문이다
 61. [03] 동일 요소에 `v-for`와 `v-if`를 함께 써야 하는 상황을 해결하는 올바른 방법 2가지는?
-    a) `watch` 사용 또는 `v-show`로 교체  b) `computed`로 필터링 또는 `<template v-for>`로 감싸 `v-if` 위치 분리  c) `method` 사용 또는 `v-else` 추가  d) `onMounted` 사용 또는 `:key` 제거
+    a) `computed`로 필터링 또는 `<template v-for>`로 감싸 `v-if` 위치 분리  b) `watch` 사용 또는 `v-show`로 교체  c) `method` 사용 또는 `v-else` 추가  d) `onMounted` 사용 또는 `:key` 제거
 62. [03] Vue 2와 Vue 3에서 동일 요소의 `v-for`와 `v-if` 우선순위 차이로 올바른 것은?
-    a) 둘 다 `v-if`가 높다  b) 둘 다 `v-for`가 높다  c) Vue 2는 `v-for`가 높고 Vue 3는 `v-if`가 높다  d) Vue 2는 `v-if`가 높고 Vue 3는 `v-for`가 높다
+    a) 둘 다 `v-if`가 높다  b) Vue 2는 `v-for`가 높고 Vue 3는 `v-if`가 높다  c) 둘 다 `v-for`가 높다  d) Vue 2는 `v-if`가 높고 Vue 3는 `v-for`가 높다
 63. [03] `watch(count, (a, b) => { ... })`에서 콜백 함수의 매개변수 `a`와 `b`가 각각 의미하는 것은?
-    a) `a`: 이전 값, `b`: 새 값  b) `a`: 새 값, `b`: 이전 값  c) `a`: 이벤트 객체, `b`: 새 값  d) `a`: 인덱스, `b`: 값
+    a) `a`: 이전 값, `b`: 새 값  b) `a`: 인덱스, `b`: 값  c) `a`: 이벤트 객체, `b`: 새 값  d) `a`: 새 값, `b`: 이전 값
 64. [03] `watch([foo, bar], ([newFoo, newBar], [prevFoo, prevBar]) => {})`처럼 여러 소스를 감시할 때 콜백 인자의 전달 형태는?
     a) 단일 문자열  b) 같은 순서의 배열  c) 키-값 객체  d) Set 객체
 65. [03] `ref`로 선언한 배열이나 객체 내부의 변경(`push`, 속성 수정 등)까지 `watch`로 감시하기 위해 세 번째 인자로 넘기는 옵션은?
-    a) `{ immediate: true }`  b) `{ deep: true }`  c) `{ flush: 'post' }`  d) `{ watchAll: true }`
+    a) `{ immediate: true }`  b) `{ watchAll: true }`  c) `{ flush: 'post' }`  d) `{ deep: true }`
 66. [03] 다음 중 `computed`보다 `watch`를 사용하는 것이 더 적합한 작업은?
-    a) 완료되지 않은 할 일 목록 필터링  b) 문자열 길이 계산 결과 표시  c) 데이터 변경 시 `localStorage` 저장 또는 API 요청  d) 장바구니 총액 계산
+    a) 완료되지 않은 할 일 목록 필터링  b) 문자열 길이 계산 결과 표시  c) 장바구니 총액 계산  d) 데이터 변경 시 `localStorage` 저장 또는 API 요청
 67. [03] Vue 컴포넌트의 초기 렌더링 및 DOM 요소 생성이 완료된 직후 실행되며, Cat API 호출 같은 초기 데이터 로딩에 주로 쓰는 훅은?
-    a) `onBeforeMount`  b) `onMounted`  c) `onUpdated`  d) `onUnmounted`
+    a) `onBeforeMount`  b) `onUnmounted`  c) `onUpdated`  d) `onMounted`
 68. [03] `onUpdated` 훅 내부에서 반응형 데이터를 직접 변경하면 안 되는 이유는?
-    a) `onUpdated` 안에서는 `ref`가 읽기 전용이기 때문이다  b) 변경과 업데이트가 무한 반복될 수 있기 때문이다  c) `onUpdated`는 마운트 전에 실행되기 때문이다  d) `onUpdated`는 비동기 함수만 허용하기 때문이다
+    a) 변경과 업데이트가 무한 반복될 수 있기 때문이다  b) `onUpdated` 안에서는 `ref`가 읽기 전용이기 때문이다  c) `onUpdated`는 마운트 전에 실행되기 때문이다  d) `onUpdated`는 비동기 함수만 허용하기 때문이다
 69. [03] Composition API의 Lifecycle Hooks를 `setup()` 단계에서 등록할 때 지켜야 하는 원칙은?
     a) 비동기적으로 호출해야 한다  b) 동기적으로 호출해야 한다  c) `onMounted` 안에서 다른 훅을 호출해야 한다  d) 템플릿 안에서 호출해야 한다
 70. [03] Vue Style Guide의 4가지 규칙 범주 중 오류 방지를 위해 반드시 지켜야 하는 '우선순위 A'의 명칭은?
-    a) 권장 (Recommended)  b) 적극 권장 (Strongly Recommended)  c) 필수 (Essential)  d) 주의 필요 (Use with Caution)
+    a) 권장 (Recommended)  b) 필수 (Essential)  c) 적극 권장 (Strongly Recommended)  d) 주의 필요 (Use with Caution)
 71. [03] 다음 중 Vue Style Guide에서 우선순위 A(필수)에 해당하는 규칙은?
     a) 컴포넌트 이름은 두 단어 이상으로 짓기  b) `v-for`에 `key` 작성하기  c) 스타일은 `camelCase`로 작성하기  d) `watch` 대신 `computed` 쓰기
 72. [03] `watch(message, (newValue) => { messageLength.value = newValue.length })`에서 사용자가 `message`에 `'hello!'`를 입력하면 `messageLength.value`의 값은?
-    a) `5`  b) `6`  c) `'hello!'`  d) `0`
+    a) `5`  b) `0`  c) `'hello!'`  d) `6`
 73. [03] 다음 중 `computed`와 `watch`의 공통점으로 올바른 것은?
-    a) 계산된 값을 반환하고 캐싱한다  b) 주로 사이드 이펙트를 수행한다  c) 데이터의 변화를 감지하고 처리한다  d) 템플릿에서 직접 변수처럼 출력한다
+    a) 데이터의 변화를 감지하고 처리한다  b) 주로 사이드 이펙트를 수행한다  c) 계산된 값을 반환하고 캐싱한다  d) 템플릿에서 직접 변수처럼 출력한다
 
 <details><summary>정답 및 해설</summary>
 
-**46.** b) 계산된 ref(computed ref) **47.** c) `method`만 다시 실행되고 `computed`는 캐시된 값을 반환한다 **48.** c) 계산 과정에서 외부 인자를 전달받아야 할 때 **49.** b) `{{ fullName }}`, `{{ getFullName() }}` **50.** b) `<div>A</div><div>B</div>` **51.** c) `<div style="display: none;">Hello</div>` **52.** d) `v-else`와 함께 사용할 수 있다 **53.** b) `v-if`: 초기 비용 낮음, 토글 비용 높음 **54.** b) `1 2 3 4` **55.** b) 값, 키, 인덱스 **56.** b) 상위 `v-for`의 변수에 접근할 수 있다 **57.** c) 숫자(number) 또는 문자열(string) **58.** b) 남은 항목의 `<input>` 입력값이나 체크 상태가 엉뚱한 항목에 남을 수 있다 **59.** c) 권장: DB 고유 ID / 피해야 함: 배열 인덱스 **60.** b) `v-if`가 `v-for`보다 우선순위가 높아 `todo` 변수에 접근할 수 없기 때문이다 **61.** b) `computed`로 필터링 또는 `<template v-for>`로 감싸 `v-if` 위치 분리 **62.** c) Vue 2는 `v-for`가 높고 Vue 3는 `v-if`가 높다 **63.** b) `a`: 새 값, `b`: 이전 값 **64.** b) 같은 순서의 배열 **65.** b) `{ deep: true }` **66.** c) 데이터 변경 시 `localStorage` 저장 또는 API 요청 **67.** b) `onMounted` **68.** b) 변경과 업데이트가 무한 반복될 수 있기 때문이다 **69.** b) 동기적으로 호출해야 한다 **70.** c) 필수 (Essential) **71.** b) `v-for`에 `key` 작성하기 **72.** b) `6` **73.** c) 데이터의 변화를 감지하고 처리한다
+**46.** c) 계산된 ref(computed ref) **47.** d) `method`만 다시 실행되고 `computed`는 캐시된 값을 반환한다 **48.** c) 계산 과정에서 외부 인자를 전달받아야 할 때 **49.** a) `{{ fullName }}`, `{{ getFullName() }}` **50.** a) `<div>A</div><div>B</div>` **51.** b) `<div style="display: none;">Hello</div>` **52.** c) `v-else`와 함께 사용할 수 있다 **53.** c) `v-if`: 초기 비용 낮음, 토글 비용 높음 **54.** b) `1 2 3 4` **55.** a) 값, 키, 인덱스 **56.** c) 상위 `v-for`의 변수에 접근할 수 있다 **57.** d) 숫자(number) 또는 문자열(string) **58.** c) 남은 항목의 `<input>` 입력값이나 체크 상태가 엉뚱한 항목에 남을 수 있다 **59.** a) 권장: DB 고유 ID / 피해야 함: 배열 인덱스 **60.** c) `v-if`가 `v-for`보다 우선순위가 높아 `todo` 변수에 접근할 수 없기 때문이다 **61.** a) `computed`로 필터링 또는 `<template v-for>`로 감싸 `v-if` 위치 분리 **62.** b) Vue 2는 `v-for`가 높고 Vue 3는 `v-if`가 높다 **63.** d) `a`: 새 값, `b`: 이전 값 **64.** b) 같은 순서의 배열 **65.** d) `{ deep: true }` **66.** d) 데이터 변경 시 `localStorage` 저장 또는 API 요청 **67.** d) `onMounted` **68.** a) 변경과 업데이트가 무한 반복될 수 있기 때문이다 **69.** b) 동기적으로 호출해야 한다 **70.** b) 필수 (Essential) **71.** b) `v-for`에 `key` 작성하기 **72.** d) `6` **73.** a) 데이터의 변화를 감지하고 처리한다
 
 46. `computed()`는 계산된 결과를 담는 computed ref 객체를 반환합니다.
 47. `computed`는 의존하는 `todos`가 바뀌지 않았으므로 캐시된 값을 재사용하고 `method`는 재렌더링마다 실행됩니다.
@@ -262,45 +262,45 @@ AI 예상 문제 (사이트의 "AI 예상 문제" 탭에 표시되는 파일)
 ## 객관식 · 04 Single File Components
 
 74. [04] 하나의 `*.vue` 파일에 포함될 수 있는 최상위 `<template>` 블록의 최대 개수는?
-    a) 제한 없음  b) 1개  c) 2개  d) 3개
+    a) 제한 없음  b) 2개  c) 1개  d) 3개
 75. [04] 하나의 `*.vue` 파일에 포함될 수 있는 `<script setup>` 블록과 `<style>` 블록의 개수 규칙으로 올바른 것은?
-    a) `<script setup>` 1개, `<style>` 여러 개 가능  b) 둘 다 1개만 가능  c) 둘 다 여러 개 가능  d) `<script setup>` 여러 개, `<style>` 1개만 가능
+    a) `<script setup>` 여러 개, `<style>` 1개만 가능  b) 둘 다 1개만 가능  c) 둘 다 여러 개 가능  d) `<script setup>` 1개, `<style>` 여러 개 가능
 76. [04] CDN 방식의 `setup()`과 SFC의 `<script setup>`을 비교한 설명으로 틀린 것은?
-    a) CDN 방식은 `const { ref } = Vue`를 사용한다  b) `<script setup>`은 `import { ref } from 'vue'`를 사용한다  c) `<script setup>`에서도 템플릿에 쓸 변수는 반드시 `return`해야 한다  d) `<script setup>`에서는 `main.js`가 앱 생성과 마운트를 담당한다
+    a) CDN 방식은 `const { ref } = Vue`를 사용한다  b) `<script setup>`에서도 템플릿에 쓸 변수는 반드시 `return`해야 한다  c) `<script setup>`은 `import { ref } from 'vue'`를 사용한다  d) `<script setup>`에서는 `main.js`가 앱 생성과 마운트를 담당한다
 77. [04] `<style scoped>`를 사용하는 주된 목적은?
-    a) CSS 파일 크기를 절반으로 줄이기 위해  b) 스타일이 현재 컴포넌트에만 적용되도록 제한하기 위해  c) 전역 스타일을 모든 컴포넌트에 강제 적용하기 위해  d) JavaScript에서 CSS 변수를 읽기 위해
+    a) CSS 파일 크기를 절반으로 줄이기 위해  b) 전역 스타일을 모든 컴포넌트에 강제 적용하기 위해  c) 스타일이 현재 컴포넌트에만 적용되도록 제한하기 위해  d) JavaScript에서 CSS 변수를 읽기 위해
 78. [04] Vue SFC(`.vue`) 파일을 브라우저에서 바로 열었을 때 실행되지 않는 이유는?
-    a) 파일 확장자가 길기 때문이다  b) 컴파일러를 통해 컴파일된 후 빌드되어야 하기 때문이다  c) HTML5 표준에서 `<script>` 태그를 금지하기 때문이다  d) CSS가 포함되어 있기 때문이다
+    a) 파일 확장자가 길기 때문이다  b) CSS가 포함되어 있기 때문이다  c) HTML5 표준에서 `<script>` 태그를 금지하기 때문이다  d) 컴파일러를 통해 컴파일된 후 빌드되어야 하기 때문이다
 79. [04] 프론트엔드 개발에서 '빌드(Build)'와 '번들링(Bundling)'에 대한 설명으로 올바른 것은?
-    a) 빌드는 서버를 실행하는 명령어이다  b) 번들링은 흩어진 여러 코드 파일을 하나로 묶어주는 작업이다  c) Vite는 번들링을 전혀 수행하지 않는다  d) 번들링은 개발 중 HTTP 요청 횟수를 늘리기 위해 사용한다
+    a) 번들링은 흩어진 여러 코드 파일을 하나로 묶어주는 작업이다  b) 빌드는 서버를 실행하는 명령어이다  c) Vite는 번들링을 전혀 수행하지 않는다  d) 번들링은 개발 중 HTTP 요청 횟수를 늘리기 위해 사용한다
 80. [04] Node.js에 대한 설명으로 올바른 것은?
-    a) 브라우저 내부에서만 실행되는 JavaScript 엔진이다  b) Chrome V8 엔진 기반의 Server-Side JavaScript 실행 환경이다  c) Python 패키지를 관리하는 도구이다  d) Vue 전용 데이터베이스 서버이다
+    a) 브라우저 내부에서만 실행되는 JavaScript 엔진이다  b) Vue 전용 데이터베이스 서버이다  c) Python 패키지를 관리하는 도구이다  d) Chrome V8 엔진 기반의 Server-Side JavaScript 실행 환경이다
 81. [04] `npm create vue@latest`로 프로젝트를 생성할 때 `'latest'`가 의미하는 것은?
     a) 가장 최근에 출시된 베타 버전  b) 패키지의 가장 최신 안정화 버전  c) 이전에 설치했던 로컬 캐시 버전  d) Vue 2의 마지막 버전
 82. [04] `npm install` 명령어를 실행해야 하는 올바른 위치와 조건은?
     a) `src/` 폴더 내부에서 오프라인 상태로 실행한다  b) `package.json`이 있는 프로젝트 루트 디렉터리에서 네트워크 연결 상태로 실행한다  c) `node_modules/` 폴더 내부에서 실행한다  d) `public/` 폴더 내부에서 실행한다
 83. [04] `npm run dev` 실행 시 기본적으로 열리는 Vite 개발 서버의 로컬 주소는?
-    a) `http://localhost:3000/`  b) `http://localhost:8000/`  c) `http://localhost:5173/`  d) `http://localhost:8080/`
+    a) `http://localhost:3000/`  b) `http://localhost:8000/`  c) `http://localhost:8080/`  d) `http://localhost:5173/`
 84. [04] Vite가 내부적으로 사용하는 번들러로 노트에 명시된 이름은?
-    a) Webpack  b) Parcel  c) Rolldown  d) Babel
+    a) Rolldown  b) Parcel  c) Webpack  d) Babel
 85. [04] 번들링 과정에서 `import`하지 않은 사용하지 않는 코드를 최종 번들 파일에서 자동으로 제거하는 최적화 기법은?
-    a) 코드 스플리팅  b) 트리 쉐이킹  c) 레이지 로딩  d) 핫 리로딩
+    a) 코드 스플리팅  b) 레이지 로딩  c) 트리 쉐이킹  d) 핫 리로딩
 86. [04] `npm run build`를 실행했을 때 최적화된 번들 결과물이 생성되는 기본 폴더 이름은?
-    a) `public/`  b) `src/`  c) `dist/`  d) `node_modules/`
+    a) `dist/`  b) `src/`  c) `public/`  d) `node_modules/`
 87. [04] `public/icon.png` 파일을 다른 소스 코드에서 참조할 때 사용하는 경로 표기는?
-    a) `./public/icon.png`  b) `/icon.png`  c) `@/icon.png`  d) `icon.png`
+    a) `./public/icon.png`  b) `icon.png`  c) `@/icon.png`  d) `/icon.png`
 88. [04] `public/` 폴더와 `src/assets/` 폴더의 빌드 시 차이점으로 올바른 것은?
     a) `public/`은 파일명에 해시가 붙고 `src/assets/`는 그대로 복사된다  b) `public/`은 그대로 복사되고 `src/assets/`는 최적화와 파일명 해시가 추가된다  c) 둘 다 빌드에 포함되지 않는다  d) 둘 다 `import` 문으로만 불러올 수 있다
 89. [04] Vite 기반 Vue 프로젝트에서 `index.html` 파일이 위치한 경로는?
-    a) `public/index.html`  b) `src/index.html`  c) 프로젝트 최상위 루트(`index.html`)  d) `src/assets/index.html`
+    a) 프로젝트 최상위 루트(`index.html`)  b) `src/index.html`  c) `public/index.html`  d) `src/assets/index.html`
 90. [04] Vue 프로젝트에서 `index.html` → `main.js` → `App.vue`로 이어지는 앱 마운트 흐름의 비유로 올바른 것은?
     a) 빈 액자 - 액자에 거는 사람 - 그림  b) 그림 - 빈 액자 - 액자에 거는 사람  c) 액자에 거는 사람 - 그림 - 빈 액자  d) 자재 창고 - 설계도 - 내역서
 91. [04] `vite.config.js`와 `jsconfig.json`의 역할 차이로 올바른 것은?
-    a) `jsconfig.json`이 실제 빌드의 `@` 경로 치환을 수행한다  b) `vite.config.js`는 빌드/개발 서버 설정과 실제 `@` alias를 담당하고 `jsconfig.json`은 VS Code 편집기 인식용이다  c) 둘 다 빌드 시 `dist/` 폴더에 그대로 복사된다  d) `vite.config.js`는 패키지 버전 목록을 저장한다
+    a) `jsconfig.json`이 실제 빌드의 `@` 경로 치환을 수행한다  b) 둘 다 빌드 시 `dist/` 폴더에 그대로 복사된다  c) `vite.config.js`는 빌드/개발 서버 설정과 실제 `@` alias를 담당하고 `jsconfig.json`은 VS Code 편집기 인식용이다  d) `vite.config.js`는 패키지 버전 목록을 저장한다
 92. [04] `package.json`에 `"vue": "^3.5.42"`로 명시되어 있을 때 허용되는 버전 범위는?
     a) `3.5.42` 정확히 하나만 허용  b) `3.5.42` 이상 `4.0.0` 미만  c) `3.5.42` 이상 `3.6.0` 미만  d) `4.0.0` 포함 모든 상위 버전
 93. [04] 협업 시 프로젝트 폴더를 압축해 공유하거나 Git에 올릴 때 제외해야 하는 폴더와 그 이유는?
-    a) `src/` — 용량이 크기 때문이다  b) `node_modules/` — 용량이 크고 `npm install`로 언제든 재생성 가능하기 때문이다  c) `public/` — 자동 생성되기 때문이다  d) `package-lock.json` — 충돌을 막기 위해 삭제해야 한다
+    a) `node_modules/` — 용량이 크고 `npm install`로 언제든 재생성 가능하기 때문이다  b) `src/` — 용량이 크기 때문이다  c) `public/` — 자동 생성되기 때문이다  d) `package-lock.json` — 충돌을 막기 위해 삭제해야 한다
 94. [04] `<script setup>`에서 `import MyComponent from '@/components/MyComponent.vue'`의 `@` 기호가 가리키는 경로는?
     a) 프로젝트 루트(`/`)  b) `public/`  c) `src/`  d) `node_modules/`
 95. [04] `npm run dev`로 실행 중인 화면에서 프로젝트 내장 Vue DevTools를 켜고 끄는 단축키는?
@@ -308,7 +308,7 @@ AI 예상 문제 (사이트의 "AI 예상 문제" 탭에 표시되는 파일)
 
 <details><summary>정답 및 해설</summary>
 
-**74.** b) 1개 **75.** a) `<script setup>` 1개, `<style>` 여러 개 가능 **76.** c) `<script setup>`에서도 템플릿에 쓸 변수는 반드시 `return`해야 한다 **77.** b) 스타일이 현재 컴포넌트에만 적용되도록 제한하기 위해 **78.** b) 컴파일러를 통해 컴파일된 후 빌드되어야 하기 때문이다 **79.** b) 번들링은 흩어진 여러 코드 파일을 하나로 묶어주는 작업이다 **80.** b) Chrome V8 엔진 기반의 Server-Side JavaScript 실행 환경이다 **81.** b) 패키지의 가장 최신 안정화 버전 **82.** b) `package.json`이 있는 프로젝트 루트 디렉터리에서 네트워크 연결 상태로 실행한다 **83.** c) `http://localhost:5173/` **84.** c) Rolldown **85.** b) 트리 쉐이킹 **86.** c) `dist/` **87.** b) `/icon.png` **88.** b) `public/`은 그대로 복사되고 `src/assets/`는 최적화와 파일명 해시가 추가된다 **89.** c) 프로젝트 최상위 루트(`index.html`) **90.** a) 빈 액자 - 액자에 거는 사람 - 그림 **91.** b) `vite.config.js`는 빌드/개발 서버 설정과 실제 `@` alias를 담당하고 `jsconfig.json`은 VS Code 편집기 인식용이다 **92.** b) `3.5.42` 이상 `4.0.0` 미만 **93.** b) `node_modules/` — 용량이 크고 `npm install`로 언제든 재생성 가능하기 때문이다 **94.** c) `src/` **95.** b) `Alt + Shift + D`
+**74.** c) 1개 **75.** d) `<script setup>` 1개, `<style>` 여러 개 가능 **76.** b) `<script setup>`에서도 템플릿에 쓸 변수는 반드시 `return`해야 한다 **77.** c) 스타일이 현재 컴포넌트에만 적용되도록 제한하기 위해 **78.** d) 컴파일러를 통해 컴파일된 후 빌드되어야 하기 때문이다 **79.** a) 번들링은 흩어진 여러 코드 파일을 하나로 묶어주는 작업이다 **80.** d) Chrome V8 엔진 기반의 Server-Side JavaScript 실행 환경이다 **81.** b) 패키지의 가장 최신 안정화 버전 **82.** b) `package.json`이 있는 프로젝트 루트 디렉터리에서 네트워크 연결 상태로 실행한다 **83.** d) `http://localhost:5173/` **84.** a) Rolldown **85.** c) 트리 쉐이킹 **86.** a) `dist/` **87.** d) `/icon.png` **88.** b) `public/`은 그대로 복사되고 `src/assets/`는 최적화와 파일명 해시가 추가된다 **89.** a) 프로젝트 최상위 루트(`index.html`) **90.** a) 빈 액자 - 액자에 거는 사람 - 그림 **91.** c) `vite.config.js`는 빌드/개발 서버 설정과 실제 `@` alias를 담당하고 `jsconfig.json`은 VS Code 편집기 인식용이다 **92.** b) `3.5.42` 이상 `4.0.0` 미만 **93.** a) `node_modules/` — 용량이 크고 `npm install`로 언제든 재생성 가능하기 때문이다 **94.** c) `src/` **95.** b) `Alt + Shift + D`
 
 74. 각 `*.vue` 파일은 최상위 `<template>` 블록을 하나만 포함할 수 있습니다.
 75. `*.vue` 파일에는 `<script setup>`은 하나만, `<style>` 태그는 여러 개 포함할 수 있습니다.
@@ -338,63 +338,63 @@ AI 예상 문제 (사이트의 "AI 예상 문제" 탭에 표시되는 파일)
 ## 객관식 · 05 Component State Flow
 
 96. [05] 여러 컴포넌트가 동일한 프로필 사진 데이터를 공유해야 할 때 가장 권장되는 상태 관리 위치는?
-    a) 각 컴포넌트마다 개별적으로 관리한다  b) 공통된 부모 컴포넌트에서 관리하고 props로 내려보낸다  c) `index.html` 전역 변수로 관리한다  d) 가장 하위의 자식 컴포넌트에서 관리한다
+    a) 각 컴포넌트마다 개별적으로 관리한다  b) `index.html` 전역 변수로 관리한다  c) 공통된 부모 컴포넌트에서 관리하고 props로 내려보낸다  d) 가장 하위의 자식 컴포넌트에서 관리한다
 97. [05] Vue 컴포넌트 간 통신 방향인 Props와 Emit의 흐름으로 올바른 것은?
     a) Props는 자식→부모, Emit은 부모→자식  b) Props는 부모→자식, Emit은 자식→부모  c) 둘 다 양방향 통신이다  d) 둘 다 부모→자식 단방향이다
 98. [05] 자식 컴포넌트 내부에서 전달받은 `props`에 값을 직접 재할당하려고 하면 발생하는 결과는?
-    a) 부모 컴포넌트의 데이터도 함께 정상 수정된다  b) 경고와 함께 무시된다  c) 자식 컴포넌트가 즉시 언마운트된다  d) 자동으로 `emit` 이벤트가 발신된다
+    a) 경고와 함께 무시된다  b) 부모 컴포넌트의 데이터도 함께 정상 수정된다  c) 자식 컴포넌트가 즉시 언마운트된다  d) 자동으로 `emit` 이벤트가 발신된다
 99. [05] 객체나 배열 형태의 props를 전달받은 자식 컴포넌트에서 내부 속성을 직접 수정할 때 주의해야 하는 이유는?
     a) 문법 오류가 발생하기 때문이다  b) 부모의 원본 객체/배열도 함께 바뀌기 때문이다  c) 자식 화면에는 반영되지 않기 때문이다  d) 자동으로 깊은 복사가 일어나 성능이 저하되기 때문이다
 100. [05] `defineProps()`와 `defineEmits()`를 `<script setup>`에서 별도의 `import` 문 없이 바로 사용할 수 있는 이유는?
-     a) 브라우저 전역 `window` 객체의 메서드이기 때문이다  b) Vue가 빌드할 때 자동으로 처리하는 컴파일러 매크로이기 때문이다  c) `main.js`에서 전역 등록했기 때문이다  d) Node.js 내장 함수이기 때문이다
+     a) 브라우저 전역 `window` 객체의 메서드이기 때문이다  b) `main.js`에서 전역 등록했기 때문이다  c) Vue가 빌드할 때 자동으로 처리하는 컴파일러 매크로이기 때문이다  d) Node.js 내장 함수이기 때문이다
 101. [05] `defineProps()`의 두 가지 선언 방식 중 문자열 배열 대신 객체 선언 방식을 권장하는 주된 이유는?
      a) 코드 길이가 더 짧기 때문이다  b) 각 prop의 타입 등 유효성 검사와 컴포넌트 설명서 역할을 제공하기 때문이다  c) 배열 방식은 Vue 3에서 동작하지 않기 때문이다  d) 객체 방식만 템플릿에서 사용할 수 있기 때문이다
 102. [05] `<script setup>` 내부에서 선언한 props 값 `myMsg`를 JavaScript 코드에서 출력하는 올바른 방법은?
-     a) `defineProps({ myMsg: String }); console.log(myMsg)`  b) `const props = defineProps({ myMsg: String }); console.log(props.myMsg)`  c) `console.log(this.myMsg)`  d) `console.log($props.myMsg)`
+     a) `defineProps({ myMsg: String }); console.log(myMsg)`  b) `console.log($props.myMsg)`  c) `console.log(this.myMsg)`  d) `const props = defineProps({ myMsg: String }); console.log(props.myMsg)`
 103. [05] `<script setup>`에서 `const { myMsg } = defineProps({ myMsg: String })`처럼 구조분해할당으로 꺼내 쓴 `myMsg`의 특징은?
-     a) 반응형이 유지된다  b) 즉시 상수로 고정되어 부모 변경이 반영되지 않는다  c) 컴파일 오류가 발생한다  d) `.value`를 붙여야 접근할 수 있다
+     a) 컴파일 오류가 발생한다  b) 즉시 상수로 고정되어 부모 변경이 반영되지 않는다  c) 반응형이 유지된다  d) `.value`를 붙여야 접근할 수 있다
 104. [05] `Parent` → `ParentChild` → `ParentGrandChild`로 props를 한 단계 더 내려보낼 때, `ParentChild`가 `Parent`로부터 받은 `myMsg`를 `ParentGrandChild`에 전달하는 올바른 코드는?
-     a) `<ParentGrandChild my-msg="myMsg" />`  b) `<ParentGrandChild :my-msg="myMsg" />`  c) `<ParentGrandChild @my-msg="myMsg" />`  d) `<ParentGrandChild v-model="myMsg" />`
+     a) `<ParentGrandChild :my-msg="myMsg" />`  b) `<ParentGrandChild my-msg="myMsg" />`  c) `<ParentGrandChild @my-msg="myMsg" />`  d) `<ParentGrandChild v-model="myMsg" />`
 105. [05] `Parent`의 `name` ref가 변경될 때 이를 `ParentChild`를 거쳐 `ParentGrandChild`까지 동적 props로 내려보낸 경우의 결과는?
-     a) `ParentChild`만 업데이트된다  b) `ParentGrandChild`만 업데이트된다  c) `ParentChild`와 `ParentGrandChild` 모두 자동으로 업데이트된다  d) 둘 다 수동으로 새로고침해야 업데이트된다
+     a) `ParentChild`와 `ParentGrandChild` 모두 자동으로 업데이트된다  b) `ParentGrandChild`만 업데이트된다  c) `ParentChild`만 업데이트된다  d) 둘 다 수동으로 새로고침해야 업데이트된다
 106. [05] 부모 템플릿에서 `<ParentChild user-name="Alice" />`로 전달한 prop을 자식 `<script setup>`에서 선언할 때 올바른 이름은?
-     a) `user-name`  b) `userName`  c) `UserName`  d) `user_name`
+     a) `userName`  b) `user-name`  c) `UserName`  d) `user_name`
 107. [05] `<ParentChild my-msg="message" :dynamic-props="name" />`에서 `my-msg`와 `:dynamic-props`의 구분으로 올바른 것은?
-     a) 둘 다 동적 props이다  b) 둘 다 정적 props이다  c) `my-msg`는 정적 props, `:dynamic-props`는 동적 props이다  d) `my-msg`는 이벤트, `:dynamic-props`는 props이다
+     a) 둘 다 동적 props이다  b) 둘 다 정적 props이다  c) `my-msg`는 이벤트, `:dynamic-props`는 props이다  d) `my-msg`는 정적 props, `:dynamic-props`는 동적 props이다
 108. [05] `Parent`가 `items` 배열의 각 객체 `{ id: 1, name: '사과' }`를 `<ParentItem v-for="item in items" :key="item.id" :my-prop="item" />`로 전달할 때 `ParentItem`의 props 선언으로 올바른 것은?
      a) `defineProps({ myProp: Array })`  b) `defineProps({ myProp: Object })`  c) `defineProps({ myProp: String })`  d) `defineProps({ item: Object })`
 109. [05] 자식 컴포넌트 템플릿에서 `<button @click="$emit('someEvent')">클릭</button>`으로 발신한 이벤트를 부모 컴포넌트에서 수신하는 올바른 표기는?
      a) `<ParentChild :some-event="someCallback" />`  b) `<ParentChild @some-event="someCallback" />`  c) `<ParentChild v-model:some-event="someCallback" />`  d) `<ParentChild some-event="someCallback" />`
 110. [05] `<script setup>` 내부에서 `$emit` 대신 `const emit = defineEmits(['someEvent'])`를 사용하는 이유는?
-     a) `$emit`은 템플릿에서만 접근할 수 있고 `<script setup>`에서는 직접 접근할 수 없기 때문이다  b) `$emit`은 인자를 전달할 수 없기 때문이다  c) `$emit`은 Vue 2 문법이기 때문이다  d) `defineEmits`가 실행 속도가 10배 빠르기 때문이다
+     a) `defineEmits`가 실행 속도가 10배 빠르기 때문이다  b) `$emit`은 인자를 전달할 수 없기 때문이다  c) `$emit`은 Vue 2 문법이기 때문이다  d) `$emit`은 템플릿에서만 접근할 수 있고 `<script setup>`에서는 직접 접근할 수 없기 때문이다
 111. [05] 자식 컴포넌트에서 `emit('emitArgs', 1, 2, 3)`을 호출했을 때 부모 컴포넌트의 `const getNumbers = function (...args) { console.log(args) }`가 출력하는 결과는?
-     a) `1`  b) `[1, 2, 3]`  c) `'1, 2, 3'`  d) `undefined`
+     a) `1`  b) `undefined`  c) `'1, 2, 3'`  d) `[1, 2, 3]`
 112. [05] 커스텀 이벤트 이름 컨벤션으로 선언·발신 시와 부모 수신 시의 표기가 올바르게 짝지어진 것은?
      a) 선언·발신: kebab-case / 수신: camelCase  b) 선언·발신: camelCase / 수신: kebab-case  c) 선언·발신: PascalCase / 수신: camelCase  d) 선언·발신: kebab-case / 수신: kebab-case
 113. [05] `ParentGrandChild`에서 발생한 `updateName` 이벤트를 `Parent`까지 전달할 때 중간 컴포넌트 `ParentChild`의 역할로 올바른 것은?
-     a) 아무 코드도 작성하지 않아도 자동으로 `Parent`까지 전달된다  b) `ParentGrandChild`의 이벤트를 수신한 뒤 다시 `emit('updateName')`으로 `Parent`에 올려보낸다  c) `Parent`의 `name` props를 직접 수정한다  d) `router.push`로 데이터를 전달한다
+     a) `ParentGrandChild`의 이벤트를 수신한 뒤 다시 `emit('updateName')`으로 `Parent`에 올려보낸다  b) 아무 코드도 작성하지 않아도 자동으로 `Parent`까지 전달된다  c) `Parent`의 `name` props를 직접 수정한다  d) `router.push`로 데이터를 전달한다
 114. [05] Props를 '택배'에, Emit을 '전화'에 비유했을 때 그 의미로 가장 적절한 것은?
-     a) 택배(Props)는 열어서 자유롭게 고칠 수 있다  b) 전화(Emit)는 자식이 직접 부모의 데이터를 수정하는 행위이다  c) 자식은 Props를 읽기만 하고 변경이 필요하면 Emit으로 부모에게 요청해 부모가 바꾸도록 한다  d) 부모가 자식에게 전화를 걸어 데이터를 받아온다
+     a) 택배(Props)는 열어서 자유롭게 고칠 수 있다  b) 전화(Emit)는 자식이 직접 부모의 데이터를 수정하는 행위이다  c) 부모가 자식에게 전화를 걸어 데이터를 받아온다  d) 자식은 Props를 읽기만 하고 변경이 필요하면 Emit으로 부모에게 요청해 부모가 바꾸도록 한다
 115. [05] `$emit(event, ...args)` 구문에서 첫 번째 인자 `event`의 역할은?
-     a) DOM 이벤트 객체  b) 발신할 커스텀 이벤트 이름  c) 부모 컴포넌트의 이름  d) 전달할 첫 번째 데이터 값
+     a) 발신할 커스텀 이벤트 이름  b) DOM 이벤트 객체  c) 부모 컴포넌트의 이름  d) 전달할 첫 번째 데이터 값
 116. [05] 다음 중 템플릿에 Vue가 미리 넣어 둔 내장 속성·메서드를 가리키는 `$` 표기 예시가 아닌 것은?
-     a) `$event`  b) `$emit`  c) `$route`  d) `$ref`
+     a) `$event`  b) `$emit`  c) `$ref`  d) `$route`
 117. [05] `defineEmits()`에 전달할 수 있는 인자의 두 가지 형태는?
-     a) 문자열과 숫자  b) 배열과 객체  c) 함수와 불리언  d) Set과 Map
+     a) 문자열과 숫자  b) 함수와 불리언  c) 배열과 객체  d) Set과 Map
 118. [05] `Parent`에서 `const name = ref('Alice')`를 가지고 있고, `updateName` 함수에서 `name.value = 'Bella'`로 변경했을 때 화면의 변화는?
-     a) `Parent`만 `'Bella'`로 바뀌고 자식은 `'Alice'`로 남는다  b) `name`을 동적 props로 받는 모든 하위 컴포넌트에서 자동으로 `'Bella'`로 업데이트된다  c) 자식 컴포넌트에서 다시 `defineProps`를 호출해야 바뀐다  d) 페이지를 새로고침해야 바뀐다
+     a) `Parent`만 `'Bella'`로 바뀌고 자식은 `'Alice'`로 남는다  b) 페이지를 새로고침해야 바뀐다  c) 자식 컴포넌트에서 다시 `defineProps`를 호출해야 바뀐다  d) `name`을 동적 props로 받는 모든 하위 컴포넌트에서 자동으로 `'Bella'`로 업데이트된다
 119. [05] 단방향 데이터 흐름(One-Way Data Flow)이 지향하는 핵심 목표로 노트에 명시된 두 가지는?
      a) 속도 향상과 용량 축소  b) 데이터 흐름의 일관성과 예측 가능성  c) 코드 암호화와 보안 강화  d) 서버 부하 감소와 SEO 개선
 120. [05] `ParentChild`가 `ParentGrandChild`의 `@update-name="updateName"`을 받아 다시 부모로 올릴 때 `ParentChild`의 `<script setup>`에 반드시 포함되어야 하는 것은?
-     a) `defineEmits` 배열에 `'updateName'` 선언  b) `defineProps`에 `updateName: Function` 선언  c) `onUpdated` 훅 등록  d) `ref('updateName')` 선언
+     a) `onUpdated` 훅 등록  b) `defineProps`에 `updateName: Function` 선언  c) `defineEmits` 배열에 `'updateName'` 선언  d) `ref('updateName')` 선언
 121. [05] `emit('someEvent')`를 호출할 때 부모 컴포넌트에서 `@some-event="someCallback"`으로 연결되어 있다면 실행되는 것은?
-     a) 자식의 `someEvent` 함수  b) 부모의 `someCallback` 함수  c) 브라우저의 기본 클릭 동작  d) 아무 함수도 실행되지 않는다
+     a) 자식의 `someEvent` 함수  b) 브라우저의 기본 클릭 동작  c) 부모의 `someCallback` 함수  d) 아무 함수도 실행되지 않는다
 122. [05] `v-for`로 `<ParentItem>` 여러 개를 렌더링하면서 각 항목 데이터를 props로 전달할 때 필수적으로 함께 작성해야 하는 속성은?
-     a) `:id`  b) `:key`  c) `v-if`  d) `v-model`
+     a) `:key`  b) `:id`  c) `v-if`  d) `v-model`
 
 <details><summary>정답 및 해설</summary>
 
-**96.** b) 공통된 부모 컴포넌트에서 관리하고 props로 내려보낸다 **97.** b) Props는 부모→자식, Emit은 자식→부모 **98.** b) 경고와 함께 무시된다 **99.** b) 부모의 원본 객체/배열도 함께 바뀌기 때문이다 **100.** b) Vue가 빌드할 때 자동으로 처리하는 컴파일러 매크로이기 때문이다 **101.** b) 각 prop의 타입 등 유효성 검사와 컴포넌트 설명서 역할을 제공하기 때문이다 **102.** b) `const props = defineProps({ myMsg: String }); console.log(props.myMsg)` **103.** a) 반응형이 유지된다 **104.** b) `<ParentGrandChild :my-msg="myMsg" />` **105.** c) `ParentChild`와 `ParentGrandChild` 모두 자동으로 업데이트된다 **106.** b) `userName` **107.** c) `my-msg`는 정적 props, `:dynamic-props`는 동적 props이다 **108.** b) `defineProps({ myProp: Object })` **109.** b) `<ParentChild @some-event="someCallback" />` **110.** a) `$emit`은 템플릿에서만 접근할 수 있고 `<script setup>`에서는 직접 접근할 수 없기 때문이다 **111.** b) `[1, 2, 3]` **112.** b) 선언·발신: camelCase / 수신: kebab-case **113.** b) `ParentGrandChild`의 이벤트를 수신한 뒤 다시 `emit('updateName')`으로 `Parent`에 올려보낸다 **114.** c) 자식은 Props를 읽기만 하고 변경이 필요하면 Emit으로 부모에게 요청해 부모가 바꾸도록 한다 **115.** b) 발신할 커스텀 이벤트 이름 **116.** d) `$ref` **117.** b) 배열과 객체 **118.** b) `name`을 동적 props로 받는 모든 하위 컴포넌트에서 자동으로 `'Bella'`로 업데이트된다 **119.** b) 데이터 흐름의 일관성과 예측 가능성 **120.** a) `defineEmits` 배열에 `'updateName'` 선언 **121.** b) 부모의 `someCallback` 함수 **122.** b) `:key`
+**96.** c) 공통된 부모 컴포넌트에서 관리하고 props로 내려보낸다 **97.** b) Props는 부모→자식, Emit은 자식→부모 **98.** a) 경고와 함께 무시된다 **99.** b) 부모의 원본 객체/배열도 함께 바뀌기 때문이다 **100.** c) Vue가 빌드할 때 자동으로 처리하는 컴파일러 매크로이기 때문이다 **101.** b) 각 prop의 타입 등 유효성 검사와 컴포넌트 설명서 역할을 제공하기 때문이다 **102.** d) `const props = defineProps({ myMsg: String }); console.log(props.myMsg)` **103.** c) 반응형이 유지된다 **104.** a) `<ParentGrandChild :my-msg="myMsg" />` **105.** a) `ParentChild`와 `ParentGrandChild` 모두 자동으로 업데이트된다 **106.** a) `userName` **107.** d) `my-msg`는 정적 props, `:dynamic-props`는 동적 props이다 **108.** b) `defineProps({ myProp: Object })` **109.** b) `<ParentChild @some-event="someCallback" />` **110.** d) `$emit`은 템플릿에서만 접근할 수 있고 `<script setup>`에서는 직접 접근할 수 없기 때문이다 **111.** d) `[1, 2, 3]` **112.** b) 선언·발신: camelCase / 수신: kebab-case **113.** a) `ParentGrandChild`의 이벤트를 수신한 뒤 다시 `emit('updateName')`으로 `Parent`에 올려보낸다 **114.** d) 자식은 Props를 읽기만 하고 변경이 필요하면 Emit으로 부모에게 요청해 부모가 바꾸도록 한다 **115.** a) 발신할 커스텀 이벤트 이름 **116.** c) `$ref` **117.** c) 배열과 객체 **118.** d) `name`을 동적 props로 받는 모든 하위 컴포넌트에서 자동으로 `'Bella'`로 업데이트된다 **119.** b) 데이터 흐름의 일관성과 예측 가능성 **120.** c) `defineEmits` 배열에 `'updateName'` 선언 **121.** c) 부모의 `someCallback` 함수 **122.** a) `:key`
 
 96. 여러 컴포넌트가 공유하는 데이터는 공통 부모 컴포넌트에서 관리하고 props로 내려보내는 것이 원칙입니다.
 97. 부모에서 자식으로 데이터를 내릴 때는 Props, 자식에서 부모로 이벤트를 올릴 때는 Emit을 사용합니다.
@@ -431,63 +431,63 @@ AI 예상 문제 (사이트의 "AI 예상 문제" 탭에 표시되는 파일)
 123. [06] SPA에서 라우팅(Routing)이 없을 때 발생하는 문제로 옳지 않은 것은?
      a) URL이 1개라 새로고침 시 처음 페이지로 되돌아간다  b) 링크를 공유할 때 첫 페이지만 공유할 수 있다  c) 브라우저의 뒤로 가기 기능을 사용할 수 없다  d) `ref()`의 반응성이 동작하지 않는다
 124. [06] SSR 라우팅과 CSR 라우팅의 차이점으로 올바른 것은?
-     a) SSR은 브라우저가, CSR은 서버가 라우팅을 수행한다  b) SSR은 링크 클릭 시 새 HTML로 전체 페이지를 다시 로드하지만 CSR은 전체 페이지를 다시 로드하지 않는다  c) CSR은 매 이동마다 서버에서 HTML을 받아온다  d) SSR은 URL이 바뀌지 않는다
+     a) SSR은 브라우저가, CSR은 서버가 라우팅을 수행한다  b) CSR은 매 이동마다 서버에서 HTML을 받아온다  c) SSR은 링크 클릭 시 새 HTML로 전체 페이지를 다시 로드하지만 CSR은 전체 페이지를 다시 로드하지 않는다  d) SSR은 URL이 바뀌지 않는다
 125. [06] `npm create vue@latest`로 Router가 포함된 프로젝트를 생성할 때 `Select features` 단계에서 Router를 선택하는 키 입력은?
      a) 바로 `Enter` 키  b) `Space` 키로 체크 후 `Enter` 키  c) `Tab` 키  d) `Esc` 키
 126. [06] Vue Router를 추가한 프로젝트에서 `main.js`에 추가되어 앱에 라우터 플러그인을 등록하는 코드는?
-     a) `app.mount(router)`  b) `app.use(router)`  c) `app.router(router)`  d) `createApp(App, router)`
+     a) `app.mount(router)`  b) `createApp(App, router)`  c) `app.router(router)`  d) `app.use(router)`
 127. [06] `<RouterLink>` 컴포넌트가 실제 HTML DOM에 렌더링하는 태그는?
-     a) `<button>`  b) `<a>`  c) `<nav>`  d) `<link>`
+     a) `<button>`  b) `<nav>`  c) `<a>`  d) `<link>`
 128. [06] `src/views/` 폴더와 `src/components/` 폴더의 관계에 대한 설명으로 올바른 것은?
-     a) `views/` 안의 파일은 `<script setup>`을 쓸 수 없다  b) 기능적으로 다른 것은 없으며 단순 분류의 의미로 구성된다  c) `components/` 안의 파일은 라우터에 등록할 수 없다  d) `views/` 안의 컴포넌트는 `props`를 받을 수 없다
+     a) `views/` 안의 파일은 `<script setup>`을 쓸 수 없다  b) `components/` 안의 파일은 라우터에 등록할 수 없다  c) 기능적으로 다른 것은 없으며 단순 분류의 의미로 구성된다  d) `views/` 안의 컴포넌트는 `props`를 받을 수 없다
 129. [06] `createWebHistory()`를 사용해 `#` 없는 깔끔한 URL을 구성했을 때, 실제 배포 서버에서 `/about` 경로로 새로고침 시 404 에러를 방지하기 위해 필요한 조치는?
-     a) 모든 링크를 `<a>` 태그로 변경한다  b) 서버에서 모든 경로를 `index.html`로 보내는 설정이 필요하다  c) `main.js`에서 `app.mount()`를 두 번 호출한다  d) `RouterView`를 제거한다
+     a) 모든 링크를 `<a>` 태그로 변경한다  b) `RouterView`를 제거한다  c) `main.js`에서 `app.mount()`를 두 번 호출한다  d) 서버에서 모든 경로를 `index.html`로 보내는 설정이 필요하다
 130. [06] `<RouterLink>`가 현재 주소와 정확히 일치할 때 자동으로 부여하는 CSS 클래스 이름은?
-     a) `router-active`  b) `router-link-active`  c) `router-link-exact-active`  d) `active-route`
+     a) `router-active`  b) `router-link-active`  c) `active-route`  d) `router-link-exact-active`
 131. [06] `<RouterLink>`에서 `to="/about"` 대신 `:to="{ name: 'about' }"`(Named Routes)을 사용하는 가장 큰 장점은?
      a) URL 경로가 변경되어도 링크 코드를 일일이 찾아 수정하지 않아도 된다  b) `v-bind`를 쓰지 않아도 된다  c) 페이지 로딩 속도가 2배 빨라진다  d) `router/index.js`에 `path`를 쓰지 않아도 된다
 132. [06] `router/index.js`에 `{ path: '/user/:id', name: 'user', component: UserView }`가 정의되어 있을 때, `userId`를 전달하는 올바른 `<RouterLink>` 코드는?
-     a) `<RouterLink :to="{ name: 'user', params: { userId: userId } }">`  b) `<RouterLink :to="{ name: 'user', params: { id: userId } }">`  c) `<RouterLink to="{ name: 'user', id: userId }">`  d) `<RouterLink :to="{ path: 'user', params: { id: userId } }">`
+     a) `<RouterLink :to="{ name: 'user', params: { id: userId } }">`  b) `<RouterLink :to="{ name: 'user', params: { userId: userId } }">`  c) `<RouterLink to="{ name: 'user', id: userId }">`  d) `<RouterLink :to="{ path: 'user', params: { id: userId } }">`
 133. [06] URL이 `/user/1`일 때 `UserView.vue` 템플릿의 `<h2>{{ $route.params }}</h2>`가 출력하는 결과는?
      a) `1`  b) `{ "id": "1" }`  c) `/user/1`  d) `'user'`
 134. [06] 중첩 라우트(Nested Routes) 설정에서 자식 라우트의 `path`를 작성할 때 주의해야 할 점은?
-     a) 반드시 `/`로 시작해야 한다  b) `/` 없이 작성해야 부모 경로 뒤에 자동으로 연결된다  c) 부모의 전체 경로를 중복해서 적어야 한다  d) 항상 `:`로 시작해야 한다
+     a) `/` 없이 작성해야 부모 경로 뒤에 자동으로 연결된다  b) 반드시 `/`로 시작해야 한다  c) 부모의 전체 경로를 중복해서 적어야 한다  d) 항상 `:`로 시작해야 한다
 135. [06] 중첩된 Named Routes에서 상위 경로 대신 하위 경로(빈 경로 `path: ''` 포함)에 `name`을 지정하는 이유는?
-     a) 상위 경로에는 `name` 속성이 문법 오류이기 때문이다  b) 상위 경로에 이름을 두면 그 이름으로 이동할 때 빈 경로(`''`) 자식이 렌더링되지 않기 때문이다  c) 자식 컴포넌트가 부모의 `:id`를 받지 못하기 때문이다  d) `RouterLink`가 동작하지 않기 때문이다
+     a) 상위 경로에는 `name` 속성이 문법 오류이기 때문이다  b) 자식 컴포넌트가 부모의 `:id`를 받지 못하기 때문이다  c) 상위 경로에 이름을 두면 그 이름으로 이동할 때 빈 경로(`''`) 자식이 렌더링되지 않기 때문이다  d) `RouterLink`가 동작하지 않기 때문이다
 136. [06] `UserView`(`/user/1`) 내부에서 `<RouterLink :to="{ name: 'userPosts' }">Posts</RouterLink>`처럼 `params`를 생략했을 때 이동하는 경로는?
      a) `/user/undefined/posts`  b) `/user/1/posts`  c) `/posts`  d) 오류로 이동하지 않음
 137. [06] `<RouterLink :to="{ name: 'home' }" replace>`와 동일하게 동작하는 프로그래밍적 이동 코드는?
      a) `router.push({ name: 'home' })`  b) `router.replace({ name: 'home' })`  c) `route.replace({ name: 'home' })`  d) `router.go({ name: 'home' })`
 138. [06] 브라우저 히스토리가 `/` → `/user/1`인 상태에서 `router.replace({ name: 'home' })`으로 `/home`에 이동한 뒤 브라우저의 '뒤로 가기'를 누르면 이동하는 페이지는?
-     a) `/user/1`  b) `/`  c) `/home`  d) 이동하지 않음
+     a) `/`  b) `/user/1`  c) `/home`  d) 이동하지 않음
 139. [06] 다음 중 `router.replace()`를 활용하기에 가장 적합한 상황은?
-     a) 게시글 목록에서 상세 페이지로 이동할 때  b) 로그인 성공 후 이동하거나 결제 완료 페이지로 이동할 때  c) 메뉴 바에서 Home과 About을 오갈 때  d) 프로필 탭과 게시글 탭을 전환할 때
+     a) 게시글 목록에서 상세 페이지로 이동할 때  b) 메뉴 바에서 Home과 About을 오갈 때  c) 로그인 성공 후 이동하거나 결제 완료 페이지로 이동할 때  d) 프로필 탭과 게시글 탭을 전환할 때
 140. [06] `useRoute()`로 얻은 `route` 객체에 대한 설명으로 틀린 것은?
-     a) 읽기 전용이다  b) 현재 URL, `params`, `query`, `name` 등의 정보를 담고 있다  c) 반응형이므로 URL이 변경되면 자동으로 갱신된다  d) `route.push()` 메서드로 다른 페이지로 이동할 수 있다
+     a) 읽기 전용이다  b) `route.push()` 메서드로 다른 페이지로 이동할 수 있다  c) 반응형이므로 URL이 변경되면 자동으로 갱신된다  d) 현재 URL, `params`, `query`, `name` 등의 정보를 담고 있다
 141. [06] `useRoute()` 함수를 컴포넌트 내에서 호출해야 하는 올바른 위치는?
-     a) `setup` 함수 또는 `<script setup>` 최상단  b) `onMounted` 콜백 내부  c) 버튼 클릭 이벤트 핸들러 내부  d) `index.html` 스크립트 태그 내부
+     a) `onMounted` 콜백 내부  b) `setup` 함수 또는 `<script setup>` 최상단  c) 버튼 클릭 이벤트 핸들러 내부  d) `index.html` 스크립트 태그 내부
 142. [06] `router.beforeEach((to, from) => { ... })`에서 콜백 함수가 `false`를 반환할 때의 동작은?
-     a) `to` 경로로 정상 이동한다  b) 현재 내비게이션을 취소하고 URL을 `from` 경로로 재설정한다  c) 홈(`/`)으로 강제 리다이렉트한다  d) 애플리케이션이 종료된다
+     a) `to` 경로로 정상 이동한다  b) 애플리케이션이 종료된다  c) 홈(`/`)으로 강제 리다이렉트한다  d) 현재 내비게이션을 취소하고 URL을 `from` 경로로 재설정한다
 143. [06] 전역 가드 `beforeEach`에서 미인증 사용자를 `login` 페이지로 리다이렉트할 때 `if (!isAuthenticated && to.name !== 'login')`처럼 `to.name !== 'login'` 조건이 반드시 필요한 이유는?
-     a) `login` 페이지에는 `to` 객체가 없기 때문이다  b) 조건이 없으면 `login`으로 이동할 때도 다시 막혀 무한 반복이 발생하기 때문이다  c) 인증된 사용자도 `login`으로 보내기 위해서이다  d) `beforeEach`는 `return` 문을 한 번만 허용하기 때문이다
+     a) 조건이 없으면 `login`으로 이동할 때도 다시 막혀 무한 반복이 발생하기 때문이다  b) `login` 페이지에는 `to` 객체가 없기 때문이다  c) 인증된 사용자도 `login`으로 보내기 위해서이다  d) `beforeEach`는 `return` 문을 한 번만 허용하기 때문이다
 144. [06] 다음 전역 가드 중 내비게이션이 확정된 직후 호출되어 이동을 취소하거나 변경할 수 없으며, 로깅이나 `document.title` 변경 같은 후처리에 적합한 것은?
      a) `beforeEach`  b) `beforeResolve`  c) `afterEach`  d) `beforeEnter`
 145. [06] 특정 라우트 설정 객체에 작성하는 `beforeEnter` 가드가 실행되지 않는 경우는?
-     a) Home에서 User 페이지로 처음 진입할 때  b) About에서 Login 페이지로 진입할 때  c) `/user/1`에서 `/user/2`처럼 같은 라우트의 매개변수나 쿼리만 변경될 때  d) 다른 URL에서 해당 라우트를 탐색해 올 때
+     a) Home에서 User 페이지로 처음 진입할 때  b) About에서 Login 페이지로 진입할 때  c) 다른 URL에서 해당 라우트를 탐색해 올 때  d) `/user/1`에서 `/user/2`처럼 같은 라우트의 매개변수나 쿼리만 변경될 때
 146. [06] 사용자가 작성 중인 페이지를 떠나려 할 때 `window.confirm`으로 확인창을 띄워 이탈을 막기 위해 사용하는 컴포넌트 가드는?
-     a) `onBeforeRouteUpdate`  b) `onBeforeRouteLeave`  c) `beforeEnter`  d) `afterEach`
+     a) `onBeforeRouteLeave`  b) `onBeforeRouteUpdate`  c) `beforeEnter`  d) `afterEach`
 147. [06] `UserView`에서 `const userId = ref(route.params.id)`로 작성했을 때 `/user/1`에서 `/user/100`으로 이동해도 화면의 `userId`가 `1`로 유지되는 이유는?
-     a) `route` 객체가 반응형이 아니기 때문이다  b) 같은 라우트 내 이동 시 컴포넌트가 재사용되어 `setup`이 다시 실행되지 않기 때문이다  c) `ref()`는 숫자를 저장할 수 없기 때문이다  d) `router.push()`가 URL을 바꾸지 않기 때문이다
+     a) 같은 라우트 내 이동 시 컴포넌트가 재사용되어 `setup`이 다시 실행되지 않기 때문이다  b) `route` 객체가 반응형이 아니기 때문이다  c) `ref()`는 숫자를 저장할 수 없기 때문이다  d) `router.push()`가 URL을 바꾸지 않기 때문이다
 148. [06] `/user/1`에서 `/user/100`으로 이동할 때 컴포넌트가 재사용되어도 화면의 유저 ID가 자동으로 `100`으로 갱신되게 하는 방법이 아닌 것은?
      a) `onBeforeRouteUpdate`에서 `userId.value = to.params.id`로 갱신  b) 템플릿에서 `{{ route.params.id }}` 직접 사용  c) `const userId = computed(() => route.params.id)` 사용  d) `const userId = ref(route.params.id)`만 단독 사용
 149. [06] `/user/1`에서 `/login`으로 이동할 때 Navigation Guard가 실행되는 올바른 순서는?
-     a) `beforeEach` → `onBeforeRouteLeave` → `beforeEnter` → `beforeResolve` → `afterEach`  b) `onBeforeRouteLeave` → `beforeEach` → `beforeEnter` → `beforeResolve` → `afterEach`  c) `beforeEnter` → `beforeEach` → `onBeforeRouteLeave` → `afterEach` → `beforeResolve`  d) `onBeforeRouteLeave` → `beforeEnter` → `beforeEach` → `afterEach` → `beforeResolve`
+     a) `beforeEach` → `onBeforeRouteLeave` → `beforeEnter` → `beforeResolve` → `afterEach`  b) `beforeEnter` → `beforeEach` → `onBeforeRouteLeave` → `afterEach` → `beforeResolve`  c) `onBeforeRouteLeave` → `beforeEach` → `beforeEnter` → `beforeResolve` → `afterEach`  d) `onBeforeRouteLeave` → `beforeEnter` → `beforeEach` → `afterEach` → `beforeResolve`
 150. [06] 전역 가드 `beforeResolve()`가 호출되는 시점으로 올바른 것은?
      a) 모든 가드보다 가장 먼저 호출된다  b) `beforeEach`와 모든 컴포넌트 단위 가드가 실행된 후 내비게이션이 확정되기 직전에 호출된다  c) 화면 DOM 갱신이 완료된 직후에 호출된다  d) 컴포넌트를 떠나기 직전에만 호출된다
 
 <details><summary>정답 및 해설</summary>
 
-**123.** d) `ref()`의 반응성이 동작하지 않는다 **124.** b) SSR은 링크 클릭 시 새 HTML로 전체 페이지를 다시 로드하지만 CSR은 전체 페이지를 다시 로드하지 않는다 **125.** b) `Space` 키로 체크 후 `Enter` 키 **126.** b) `app.use(router)` **127.** b) `<a>` **128.** b) 기능적으로 다른 것은 없으며 단순 분류의 의미로 구성된다 **129.** b) 서버에서 모든 경로를 `index.html`로 보내는 설정이 필요하다 **130.** c) `router-link-exact-active` **131.** a) URL 경로가 변경되어도 링크 코드를 일일이 찾아 수정하지 않아도 된다 **132.** b) `<RouterLink :to="{ name: 'user', params: { id: userId } }">` **133.** b) `{ "id": "1" }` **134.** b) `/` 없이 작성해야 부모 경로 뒤에 자동으로 연결된다 **135.** b) 상위 경로에 이름을 두면 그 이름으로 이동할 때 빈 경로(`''`) 자식이 렌더링되지 않기 때문이다 **136.** b) `/user/1/posts` **137.** b) `router.replace({ name: 'home' })` **138.** b) `/` **139.** b) 로그인 성공 후 이동하거나 결제 완료 페이지로 이동할 때 **140.** d) `route.push()` 메서드로 다른 페이지로 이동할 수 있다 **141.** a) `setup` 함수 또는 `<script setup>` 최상단 **142.** b) 현재 내비게이션을 취소하고 URL을 `from` 경로로 재설정한다 **143.** b) 조건이 없으면 `login`으로 이동할 때도 다시 막혀 무한 반복이 발생하기 때문이다 **144.** c) `afterEach` **145.** c) `/user/1`에서 `/user/2`처럼 같은 라우트의 매개변수나 쿼리만 변경될 때 **146.** b) `onBeforeRouteLeave` **147.** b) 같은 라우트 내 이동 시 컴포넌트가 재사용되어 `setup`이 다시 실행되지 않기 때문이다 **148.** d) `const userId = ref(route.params.id)`만 단독 사용 **149.** b) `onBeforeRouteLeave` → `beforeEach` → `beforeEnter` → `beforeResolve` → `afterEach` **150.** b) `beforeEach`와 모든 컴포넌트 단위 가드가 실행된 후 내비게이션이 확정되기 직전에 호출된다
+**123.** d) `ref()`의 반응성이 동작하지 않는다 **124.** c) SSR은 링크 클릭 시 새 HTML로 전체 페이지를 다시 로드하지만 CSR은 전체 페이지를 다시 로드하지 않는다 **125.** b) `Space` 키로 체크 후 `Enter` 키 **126.** d) `app.use(router)` **127.** c) `<a>` **128.** c) 기능적으로 다른 것은 없으며 단순 분류의 의미로 구성된다 **129.** d) 서버에서 모든 경로를 `index.html`로 보내는 설정이 필요하다 **130.** d) `router-link-exact-active` **131.** a) URL 경로가 변경되어도 링크 코드를 일일이 찾아 수정하지 않아도 된다 **132.** a) `<RouterLink :to="{ name: 'user', params: { id: userId } }">` **133.** b) `{ "id": "1" }` **134.** a) `/` 없이 작성해야 부모 경로 뒤에 자동으로 연결된다 **135.** c) 상위 경로에 이름을 두면 그 이름으로 이동할 때 빈 경로(`''`) 자식이 렌더링되지 않기 때문이다 **136.** b) `/user/1/posts` **137.** b) `router.replace({ name: 'home' })` **138.** a) `/` **139.** c) 로그인 성공 후 이동하거나 결제 완료 페이지로 이동할 때 **140.** b) `route.push()` 메서드로 다른 페이지로 이동할 수 있다 **141.** b) `setup` 함수 또는 `<script setup>` 최상단 **142.** d) 현재 내비게이션을 취소하고 URL을 `from` 경로로 재설정한다 **143.** a) 조건이 없으면 `login`으로 이동할 때도 다시 막혀 무한 반복이 발생하기 때문이다 **144.** c) `afterEach` **145.** d) `/user/1`에서 `/user/2`처럼 같은 라우트의 매개변수나 쿼리만 변경될 때 **146.** a) `onBeforeRouteLeave` **147.** a) 같은 라우트 내 이동 시 컴포넌트가 재사용되어 `setup`이 다시 실행되지 않기 때문이다 **148.** d) `const userId = ref(route.params.id)`만 단독 사용 **149.** c) `onBeforeRouteLeave` → `beforeEach` → `beforeEnter` → `beforeResolve` → `afterEach` **150.** b) `beforeEach`와 모든 컴포넌트 단위 가드가 실행된 후 내비게이션이 확정되기 직전에 호출된다
 
 123. `ref()`의 반응성은 Vue 코어 기능이므로 SPA 라우팅 유무와 무관하게 동작합니다.
 124. SSR은 서버가 매 요청마다 새 HTML을 내려 전체 리로드하지만, CSR은 브라우저 JS가 필요한 부분만 갱신합니다.
