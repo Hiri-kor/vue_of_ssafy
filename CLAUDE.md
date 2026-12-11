@@ -34,9 +34,15 @@ SSAFY 16기 Python 트랙 Vue 강의 학습 노트 정적 사이트. 프레임�
   `done/src/...`이면 앞 폴더를 떼서 같은 키(`src/...`)로 짝지음. done/에 짝이 없으면 원래 경로 유지
   (그래서 04의 `vue-project/...` 키는 그대로). 05·06 노트 연결 수정: `updateName` → `src/components/Parent.vue`,
   `router` → `src/router/index.js`
+- 2026-12-11: 1207~1209 강의안 PDF 4개를 노트로 변환해 07~10 노트 추가, `lectures.json` 등록(id: `state`,
+  `drf1`, `drf2`, `drf3`), data.js 재빌드 (f1a9d03). PDF는 이미지 전용이라 페이지를 이미지로 뽑아 읽고 작성.
+  - 08~10 코드는 `done/` 폴더가 없어 파일 키가 전체 경로(`vue-project/src/...`, `django-pjt/...`). 09는 Django만
+    있고 루트에 바로 `articles/`, `my_api/`가 있음. 이름이 겹치는 파일은 `src/stores/articles.js`,
+    `my_api/settings.py`처럼 경로로 연결 (`articles`만 쓰면 `fixtures/articles.json`이 먼저 잡힘)
+  - 강의안과 코드 차이: 10강 강의안은 `signUp`/`logIn`/`logOut`, 코드는 `signup`/`login`/`logout` (노트에 안내).
+    07강 `done/todo.js`는 `ref([])`로 시작, 강의안은 예시 todo 2개로 시작 (노트는 강의안 기준)
 
 ## 남은 일 / 참고
-- 07 State Management, 08~10 Vue with DRF: 강의 항목(`lectures.json`)과 노트 md 추가 필요 (12/21 시험 범위 밖)
 - **12/02 수업 때 강의 코드 수정본이 올라올 수 있음.** 수정본을 받으면:
   1. 해당 `code/` 폴더를 수정본으로 교체하고 `git diff --stat`으로 바뀐 파일 확인
   2. 파일 이름이 바뀌거나 삭제·추가됐으면 노트의 `::: code` 연결이 깨지지 않았는지 확인
