@@ -290,6 +290,9 @@ pre:hover .copy { opacity: 1; }
 .quiz-k { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--code-bg); border: 1px solid var(--line); font-size: 0.8rem; font-weight: 700; }
 .quiz-opt code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
 .quiz-q.answered .quiz-opt:not(.correct):not(.wrong) { opacity: .55; }
+/* 교재 참고 챕터에서 나온 문항 (시험 범위 예외) */
+.badge.ref-tag { margin-left: 6px; vertical-align: 2px; font-size: 0.7rem; font-weight: 600; background: var(--line); color: var(--muted); border: 1px dashed var(--muted); cursor: help; }
+.quiz-q:has(.ref-tag) { border-style: dashed; }
 .quiz-opt.correct { border-color: var(--key-line); background: var(--key); }
 .quiz-opt.correct .quiz-k { background: var(--key-line); border-color: var(--key-line); color: #fff; }
 .quiz-opt.wrong { border-color: var(--warn-line); background: var(--warn); }

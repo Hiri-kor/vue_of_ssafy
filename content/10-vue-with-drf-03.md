@@ -1022,11 +1022,11 @@ const API_KEY = import.meta.env.VITE_TMDB_API_KEY
    a) npm install  b) makemigrations & migrate  c) collectstatic  d) createsuperuser
 6. 회원가입 시 추가된 필드를 처리하기 위해 수정할 것은?
    a) User 모델  b) dj-rest-auth의 RegisterSerializer  c) settings.py의 AUTH_USER_MODEL  d) urls.py의 회원가입 경로
-7. Vite 프로젝트에서 환경 변수 이름에 필요한 접두사는?
+7. Vite 프로젝트에서 환경 변수 이름에 필요한 접두사는? <span class="badge ref-tag" title="이 문항은 교재의 참고 챕터 내용입니다 (시험 범위 예외)">참고 챕터</span>
    a) VUE_APP_  b) VITE_  c) APP_  d) ENV_
 8. DRF가 커스텀 Serializer를 사용하게 하는 설정은?
    a) SERIALIZER_CLASSES  b) CUSTOM_SERIALIZERS  c) REST_FRAMEWORK  d) REST_AUTH
-9. 로그아웃 시 Vue에서 가장 중요한 처리 로직은?
+9. 로그아웃 시 Vue에서 가장 중요한 처리 로직은? <span class="badge ref-tag" title="이 문항은 교재의 참고 챕터 내용입니다 (시험 범위 예외)">참고 챕터</span>
    a) Pinia store의 토큰을 null로 변경  b) DRF에 로그아웃 요청만 보내기  c) 브라우저 쿠키 삭제  d) 페이지를 새로고침
 10. 회원가입 성공 후 바로 로그인 시키는 방법은?
     a) 회원가입 응답의 username을 저장한다.  b) 로그인 페이지로 이동시킨다.  c) 회원가입 액션에서 로그인 액션을 호출한다.  d) localStorage에 직접 토큰을 저장한다.
