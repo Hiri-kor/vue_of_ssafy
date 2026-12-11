@@ -74,12 +74,28 @@ const result = lectures.map((lec) => {
   return { ...lec, markdown, code }
 })
 
-const data = { builtAt: new Date().toISOString(), lectures: result }
+// 시험 대비 (content/exam/): 시험 정보(exam.json) + 안내·개념보기·AI 문제 Markdown
+const EXAM = join(CONTENT, 'exam')
+const readMd = (p) => (existsSync(p) ? readFileSync(p, 'utf8').replace(/\r\n/g, '\n') : '')
+const exam = existsSync(join(EXAM, 'exam.json'))
+  ? {
+      ...JSON.parse(readFileSync(join(EXAM, 'exam.json'), 'utf8')),
+      info: readMd(join(EXAM, 'info.md')),
+      concepts: readMd(join(EXAM, 'concepts.md')),
+      aiQuiz: readMd(join(EXAM, 'ai-quiz.md')),
+    }
+  : null
+
+const data = { builtAt: new Date().toISOString(), lectures: result, exam }
 const out = `// 자동 생성 파일입니다. 직접 수정하지 말고 \`node scripts/build.mjs\`를 실행하세요.\nwindow.SITE_DATA = ${JSON.stringify(data)};\n`
 writeFileSync(join(ROOT, 'assets', 'data.js'), out)
 
 for (const l of result) {
   const n = l.code.reduce((s, c) => s + c.files.length, 0)
   console.log(`${String(l.no).padStart(2)}. ${l.title.padEnd(26)} md:${l.markdown ? 'O' : 'X'}  code: ${l.code.map((c) => c.dir).join(', ') || '-'} (${n} files)`)
+}
+if (exam) {
+  const has = (s) => (s.replace(/<!--[\s\S]*?-->/g, '').trim() ? 'O' : '준비 중')
+  console.log(`시험 대비: ${exam.title} ${exam.date}  개념보기:${has(exam.concepts)}  AI 문제:${has(exam.aiQuiz)}`)
 }
 console.log('→ assets/data.js 생성 완료')

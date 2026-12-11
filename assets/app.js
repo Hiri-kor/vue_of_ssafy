@@ -102,9 +102,45 @@
     return `${d.getMonth() + 1}/${d.getDate()}${lec.session ? ' ' + lec.session : ''}`
   }
 
+  /* ---------- 시험 대비 공통 ---------- */
+  const EXAM = DATA.exam
+  const EXAM_PAGES = [
+    { id: 'info', title: '시험 안내' },
+    { id: 'concepts', title: '시험 직전 개념보기', desc: '시험 범위 핵심 개념과 헷갈리는 차이점을 시험 직전에 빠르게 훑어보기' },
+    { id: 'lecture-quiz', title: '강의안 문제', desc: '강의 노트 끝의 확인 문제를 강의별로 모아 풀기' },
+    { id: 'ai-quiz', title: 'AI 예상 문제', desc: '객관식 · 단답형 · 서술형 예상 문제' },
+  ]
+  const isEmptyMd = (s) => !(s || '').replace(/<!--[\s\S]*?-->/g, '').trim()
+  const examHref = (id) => (id === 'info' ? '#/exam' : `#/exam/${id}`)
+  function dday() {
+    const today = new Date()
+    today.setHours(0, 0, 0, 0)
+    const n = Math.round((new Date(EXAM.date + 'T00:00:00') - today) / 86400000)
+    return n > 0 ? `D-${n}` : n === 0 ? 'D-DAY' : '시험 종료'
+  }
+  const examDateLabel = () => {
+    const d = new Date(EXAM.date + 'T00:00:00')
+    return `${d.getMonth() + 1}/${d.getDate()} (${'일월화수목금토'[d.getDay()]})`
+  }
+  const examLectures = () => (EXAM.lectures || []).map((id) => lectures.find((l) => l.id === id)).filter(Boolean)
+  // 강의 노트의 "## 확인 문제" 섹션 본문 (다음 ## 제목 전까지)
+  function quizSection(lec) {
+    const m = lec.markdown.match(/^## 확인 문제[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/m)
+    return m ? m[1].trim() : ''
+  }
+  const quizCount = (sec) => (sec.split('<details>')[0].match(/^\d+\.\s/gm) || []).length
+
   /* ---------- 사이드바 ---------- */
   function renderSidebar(current) {
     $('#sidebar').innerHTML = `
+      ${EXAM ? `<div class="side-title">시험 대비</div>
+      <ul class="lec-list exam-nav">
+        <li><a href="#/exam" class="${current === 'exam' ? 'active' : ''}">
+          <span class="lec-no">📝</span>
+          <span class="lec-name">${esc(EXAM.title)}<small>${examDateLabel()} · ${dday()}</small></span>
+          <span></span>
+        </a></li>
+      </ul>` : ''}
       <div class="side-title">강의 목록</div>
       <ul class="lec-list">
         ${lectures.map((l) => {
@@ -130,6 +166,11 @@
         <p>학습 내용과 강의 실습 코드를 한 곳에서. 강의를 들으며 섹션별로 <b>학습 완료</b>를 체크하고,
         실습 파일(<code>TODO</code>)과 정답(<code>done/</code>)을 나란히 비교해 보세요.</p>
       </section>
+      ${EXAM ? `<a class="exam-banner" href="#/exam">
+        <span class="badge dday">${dday()}</span>
+        <span><b>${esc(EXAM.title)}</b> <span class="muted">${examDateLabel()} ${esc(EXAM.time)}</span></span>
+        <span class="go">시험 대비 →</span>
+      </a>` : ''}
       <div class="cards">
         ${lectures.map((l) => {
           const p = progress(l)
@@ -327,6 +368,76 @@
     $$('#article h2, #all-code h2').forEach((h) => observer.observe(h))
   }
 
+  /* ---------- 시험 대비 페이지 ---------- */
+  // #/exam (안내) · #/exam/concepts · #/exam/lecture-quiz · #/exam/ai-quiz  (+ /목차id)
+  let examSub = null
+  function renderExam(sub, anchor) {
+    const page = EXAM_PAGES.find((p) => p.id === (sub || 'info')) || EXAM_PAGES[0]
+    examSub = page.id
+    renderSidebar('exam')
+    const pending = (what) => `<div class="pending big">${what}은(는) 아직 준비 중입니다.</div>`
+    let body
+    if (page.id === 'info') {
+      const n = examLectures().reduce((s, l) => s + quizCount(quizSection(l)), 0)
+      const badge = { concepts: isEmptyMd(EXAM.concepts) ? '준비 중' : '정리됨', 'lecture-quiz': `${n}문항`, 'ai-quiz': isEmptyMd(EXAM.aiQuiz) ? '준비 중' : '문제 있음' }
+      body = marked.parse(preprocess(EXAM.info)) +
+        `<h2>공부하기</h2><div class="cards exam-cards">${EXAM_PAGES.slice(1).map((p) =>
+          `<a class="card" href="${examHref(p.id)}"><div class="card-top"><b>${esc(p.title)}</b>
+            <span class="badge ${badge[p.id] === '준비 중' ? 'wait' : 'ok'}">${badge[p.id]}</span></div>
+            <p class="muted small">${esc(p.desc)}</p></a>`).join('')}</div>`
+    } else if (page.id === 'concepts') {
+      body = isEmptyMd(EXAM.concepts) ? pending('시험 직전 개념보기') : marked.parse(preprocess(EXAM.concepts))
+    } else if (page.id === 'ai-quiz') {
+      body = isEmptyMd(EXAM.aiQuiz) ? pending('AI 예상 문제') : marked.parse(preprocess(EXAM.aiQuiz))
+    } else {
+      // 강의안 문제: 시험 범위 강의 노트의 확인 문제를 그대로 모음 (노트를 고치면 여기도 함께 바뀜)
+      body = marked.parse(preprocess(examLectures().map((l) => {
+        const sec = quizSection(l)
+        return `## ${String(l.no).padStart(2, '0')} · ${l.title}\n\n` +
+          `<p class="muted small">${quizCount(sec)}문항 · <a href="#/${l.id}">강의 노트 보기</a></p>\n\n` +
+          (sec || '_이 강의 노트에는 확인 문제가 없습니다._')
+      }).join('\n\n')))
+    }
+
+    $('#main').innerHTML = `
+      <div class="lec-head exam-head">
+        <p class="eyebrow">시험 대비 · ${esc(EXAM.round || '')}</p>
+        <div class="lec-head-row"><h1>${esc(page.id === 'info' ? EXAM.title : page.title)}</h1>
+        <span class="badge dday">${dday()}</span></div>
+        <p class="muted small">${examDateLabel()} ${esc(EXAM.time)} · ${esc(EXAM.types)}</p>
+      </div>
+      <nav class="exam-tabs">${EXAM_PAGES.map((p) =>
+        `<a href="${examHref(p.id)}" class="${p.id === page.id ? 'on' : ''}">${esc(p.title)}</a>`).join('')}</nav>
+      <article class="md" id="article">${body}</article>`
+
+    const article = $('#article')
+    const h2s = $$('h2', article)
+    h2s.forEach((h) => (h.id = slug(h.textContent)))
+    $$('h3', article).forEach((h) => (h.id = slug(h.textContent)))
+    $$('pre code', article).forEach((c) => {
+      if (/language-vue/.test(c.className)) c.className = 'language-xml'
+      hljs.highlightElement(c)
+      addCopy(c.parentElement, () => c.textContent)
+    })
+    // 개념보기 등에서 ::: code 를 쓰면 시험 범위 강의 코드에서 찾음
+    const files = examLectures().flatMap(allFiles)
+    $$('.code-slot', article).forEach((slot) => {
+      const f = findFile(files, slot.dataset.key)
+      slot.replaceWith(f ? codeViewer(f) : pendingSlot(slot.dataset.key))
+    })
+
+    $('#toc').innerHTML = h2s.length
+      ? `<div class="side-title">이 페이지</div><ul>${h2s.map((h) =>
+        `<li><a href="#/exam/${page.id}/${h.id}">${esc(h.textContent)}</a></li>`).join('')}</ul>`
+      : ''
+    spy()
+    if (anchor) {
+      const el = document.getElementById(decodeURIComponent(anchor))
+      if (el) { el.scrollIntoView(); return }
+    }
+    window.scrollTo(0, 0)
+  }
+
   /* ---------- 검색 ---------- */
   function renderSearch(q) {
     renderSidebar(null)
@@ -350,16 +461,27 @@
 
   /* ---------- 라우터 ---------- */
   function route() {
-    const [, id, anchor] = location.hash.split('/')
+    const parts = location.hash.split('/')
+    const [, id, anchor] = parts
     document.body.classList.remove('menu-open')
     if (id === 'search') return renderSearch(decodeURIComponent(anchor || ''))
+    if (id === 'exam' && EXAM) return renderExam(parts[2], parts[3])
     const lec = lectures.find((l) => l.id === id)
     lec ? renderLecture(lec, anchor) : renderHome()
   }
 
   // 같은 강의 내 목차 클릭은 다시 그리지 않고 스크롤만
   window.addEventListener('hashchange', () => {
-    const [, id, anchor] = location.hash.split('/')
+    const parts = location.hash.split('/')
+    const [, id, anchor] = parts
+    // 시험 대비: 같은 하위 페이지 안의 목차 클릭이면 스크롤만
+    if (id === 'exam') {
+      if ($('.exam-head') && (parts[2] || 'info') === examSub && parts[3]) {
+        document.getElementById(decodeURIComponent(parts[3]))?.scrollIntoView({ behavior: 'smooth' })
+        return
+      }
+      return route()
+    }
     const cur = $('#article') && $('.lec-head') && $('#sidebar a.active')?.getAttribute('href') === `#/${id}`
     if (cur && anchor) { document.getElementById(decodeURIComponent(anchor))?.scrollIntoView({ behavior: 'smooth' }); return }
     route()

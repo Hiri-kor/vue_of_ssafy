@@ -1,0 +1,8 @@
+{
+  "title": "Vue 과목 평가",
+  "round": "16기 과목 평가 (10회차)",
+  "date": "2026-12-21",
+  "time": "09:00 ~ 10:00 (1시간)",
+  "types": "객관식, 단답형, 서술형",
+  "lectures": ["intro", "syntax1", "syntax2", "sfc", "state-flow", "router"]
+}

@@ -28,8 +28,15 @@ SSAFY 16기 Python 트랙 Vue 강의 학습 노트 정적 사이트. 프레임�
   - 주의: `MyComponent.vue`가 루트와 vue-project 안에 2개 있음. 이름만 쓰면 정렬상 루트 파일이 먼저 잡히므로
     vue-project 쪽은 반드시 경로로 지정
 
+- 2026-12-11: `05_Component_State_Flow` ~ `10_Vue_with_DRF` 코드 추가, data.js 재빌드 (5b0dbaa).
+  - 07~10은 `lectures.json`에 강의 항목·노트가 없어 사이트에는 아직 안 나옴 (저장소에만 있음)
+- 2026-12-11: build.mjs 짝짓기 규칙 수정 (451fde8). 05·06처럼 실습이 `vue-project/src/...`, 정답이
+  `done/src/...`이면 앞 폴더를 떼서 같은 키(`src/...`)로 짝지음. done/에 짝이 없으면 원래 경로 유지
+  (그래서 04의 `vue-project/...` 키는 그대로). 05·06 노트 연결 수정: `updateName` → `src/components/Parent.vue`,
+  `router` → `src/router/index.js`
+
 ## 남은 일 / 참고
-- 05 Component State Flow(12/02), 06 Vue Router(12/03) 강의 코드는 아직 없음 → 강의 후 위 절차대로 추가
+- 07 State Management, 08~10 Vue with DRF: 강의 항목(`lectures.json`)과 노트 md 추가 필요 (12/21 시험 범위 밖)
 - **12/02 수업 때 강의 코드 수정본이 올라올 수 있음.** 수정본을 받으면:
   1. 해당 `code/` 폴더를 수정본으로 교체하고 `git diff --stat`으로 바뀐 파일 확인
   2. 파일 이름이 바뀌거나 삭제·추가됐으면 노트의 `::: code` 연결이 깨지지 않았는지 확인
