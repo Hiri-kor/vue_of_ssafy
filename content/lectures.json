@@ -52,5 +52,41 @@
     "title": "Vue Router",
     "file": "06-vue-router.md",
     "codePrefix": "06_"
+  },
+  {
+    "id": "state",
+    "no": 7,
+    "date": "2026-12-07",
+    "session": "",
+    "title": "State Management",
+    "file": "07-state-management.md",
+    "codePrefix": "07_"
+  },
+  {
+    "id": "drf1",
+    "no": 8,
+    "date": "2026-12-08",
+    "session": "",
+    "title": "Vue with DRF 01",
+    "file": "08-vue-with-drf-01.md",
+    "codePrefix": "08_"
+  },
+  {
+    "id": "drf2",
+    "no": 9,
+    "date": "2026-12-09",
+    "session": "오전",
+    "title": "Vue with DRF 02",
+    "file": "09-vue-with-drf-02.md",
+    "codePrefix": "09_"
+  },
+  {
+    "id": "drf3",
+    "no": 10,
+    "date": "2026-12-09",
+    "session": "오후",
+    "title": "Vue with DRF 03",
+    "file": "10-vue-with-drf-03.md",
+    "codePrefix": "10_"
   }
 ]
