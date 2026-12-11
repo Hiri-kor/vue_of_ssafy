@@ -4,5 +4,5 @@
   "date": "2026-12-21",
   "time": "09:00 ~ 10:00 (1시간)",
   "types": "객관식, 단답형, 서술형",
-  "lectures": ["intro", "syntax1", "syntax2", "sfc", "state-flow", "router"]
+  "lectures": ["intro", "syntax1", "syntax2", "sfc", "state-flow", "router", "state", "drf1", "drf2", "drf3"]
 }

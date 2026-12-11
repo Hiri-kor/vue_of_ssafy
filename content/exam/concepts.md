@@ -3,6 +3,7 @@
 - "## 제목" 단위로 작성하면 오른쪽 목차에 표시됩니다.
 - ::: tip|note|warn|key 박스 문법을 그대로 쓸 수 있습니다.
 - 시험 범위 밖: 각 교재의 '참고' 챕터, SFC 교재의 '추가 주제'(Virtual DOM, Composition API & Options API)
+- 07~10(State Management, Vue with DRF)은 공지 범위 밖이지만 함께 복습하도록 추가. 공통 표·목록에는 항목 이름 뒤에 (07)처럼 강의 번호 표시
 -->
 
 ## 시험 직전 체크
@@ -401,6 +402,246 @@ router.beforeEach((to, from) => {
   - `ref(route.params.id)`는 처음 값만 복사 → `onBeforeRouteUpdate`로 직접 갱신
   - 템플릿의 `{{ route.params.id }}`, `computed(() => route.params.id)`는 자동 갱신
 
+## 07 State Management
+
+::: note 공지 범위 밖
+공지된 시험 범위는 01~06입니다. 07~10은 함께 복습할 수 있도록 담았으며, 각 교재의 '참고' 챕터는 01~06과 같은 기준으로 뺐습니다.
+:::
+
+### 상태 관리가 필요한 순간
+
+- 컴포넌트는 각자 반응형 상태(`ref`)를 관리하지만, 계층이 깊어지면 props·emit 전달이 복잡해짐
+  1. **여러 뷰가 동일한 상태에 종속**되는 경우 → 깊은 계층까지 props를 계속 넘겨야 함 (prop drilling)
+  2. **서로 다른 뷰가 동일한 상태를 변경**해야 하는 경우 → emit 체인이 길어짐
+- 해결: 공유 상태를 꺼내 **전역 저장소(store)** 에서 관리 → 계층과 관계없이 어떤 컴포넌트든 직접 접근
+- Vue 공식 상태 관리 라이브러리 = **Pinia**
+
+### Pinia 구성 요소
+
+| Pinia | Composition API | 역할 |
+|---|---|---|
+| **store** | `defineStore()` | 공통 데이터를 관리하는 중앙 저장소 |
+| **state** | `ref()` | 반응형 상태 |
+| **getters** | `computed()` | state에서 파생된 계산 값 |
+| **actions** | `function` | state 변경, 비동기·API 호출 가능 |
+
+```js
+// stores/counter.js
+export const useCounterStore = defineStore('counter', () => {   // 첫 인자 = store 고유 ID
+  const count = ref(0)                                         // state
+  const doubleCount = computed(() => count.value * 2)          // getters
+  const increment = function () { count.value++ }              // actions
+  return { count, doubleCount, increment }                     // 반환한 것만 사용 가능
+})
+```
+
+- 변수 이름은 **`use…Store`** 패턴, **반드시 return** 해야 컴포넌트에서 사용 가능 (반환하지 않은 ref는 state가 아님)
+- 컴포넌트에서: `const store = useCounterStore()` → `store.count`, `store.doubleCount`, `store.increment()` (`.value` 없음)
+- 같은 store 인스턴스를 공유하므로 한 곳에서 바꾸면 모든 컴포넌트가 갱신됨
+
+### storeToRefs
+
+- store를 그냥 구조분해하면 **값만 복사되어 반응형이 끊김**
+- state·getters는 `storeToRefs(store)`로 꺼내기, actions(함수)는 그냥 구조분해해도 됨
+- `storeToRefs`로 꺼낸 값은 ref → 스크립트에서 `.value` 필요
+
+### Local Storage · persist
+
+- **Local Storage**: 브라우저에 key-value로 저장, **새로고침·브라우저 재실행에도 유지**, 쿠키와 달리 서버로 전송되지 않음
+- 같은 사이트의 JS는 누구나 읽을 수 있음 → 민감 정보 저장 금지
+- **pinia-plugin-persistedstate**: state를 Local Storage에 자동 저장·복원하는 Pinia **plugin**
+
+```js
+// main.js
+const pinia = createPinia()
+pinia.use(piniaPluginPersistedstate)
+app.use(pinia)
+
+// stores/todo.js — defineStore의 3번째 인자
+export const useTodoStore = defineStore('todo', () => { ... }, { persist: true })
+```
+
+- Local Storage의 key는 **store ID**(`todo`), value는 state를 JSON 문자열로 저장한 것
+
+### Todo 실습 포인트
+
+- 수정·삭제 2가지 방식: **In-place** (`findIndex` + `splice`) vs **전체 배열 재생성** (`filter`, `map`으로 새 배열 재할당)
+- 완료 개수처럼 state에서 계산되는 값은 **getters(computed)**로 작성
+
+## 08 Vue with DRF 01 (CORS · 게시글 CR)
+
+### Vue ↔ DRF 데이터 흐름
+
+1. 컴포넌트가 `onMounted`에서 store의 action(`getArticles`) 호출
+2. action이 **axios**로 DRF API에 요청
+3. DRF가 처리 후 **JSON**으로 응답 (`Response(serializer.data)`)
+4. action이 응답을 **Pinia state**에 저장 → 컴포넌트가 렌더링
+
+```js
+// stores/articles.js
+const getArticles = function () {
+  axios({ method: 'get', url: `${API_URL}/api/v1/articles/` })
+    .then(res => { articles.value = res.data })
+    .catch(err => console.log(err))
+}
+```
+
+### SOP · CORS
+
+- **Origin(출처)** = **프로토콜 + 호스트 + 포트** 조합. 하나라도 다르면 다른 출처 (`localhost:5173` ≠ `127.0.0.1:8000`)
+- **SOP (Same-Origin Policy, 동일 출처 정책)**: 다른 출처에서 받은 응답을 스크립트가 읽지 못하게 막는 **브라우저** 보안 정책
+- **CORS (Cross-Origin Resource Sharing)**: 서버가 응답 헤더(`Access-Control-Allow-Origin`)로 허용한 출처에 한해 SOP 제한을 완화
+- CORS 에러가 나도 **요청은 서버에 도착**하고 응답도 옴 → 브라우저가 응답 읽기를 막는 것
+- 해결은 **서버(Django) 쪽**에서 허용 출처를 등록
+
+```python
+# settings.py  (django-cors-headers)
+INSTALLED_APPS = [..., 'corsheaders', ...]
+MIDDLEWARE = ['corsheaders.middleware.CorsMiddleware', 'django.middleware.common.CommonMiddleware', ...]
+CORS_ALLOWED_ORIGINS = ['http://127.0.0.1:5173', 'http://localhost:5173']
+```
+
+- `CorsMiddleware`는 `CommonMiddleware`보다 **위**에 둠
+
+### 게시글 조회 · 작성
+
+- 상세 조회: 라우트 `/articles/:id` → `useRoute().params.id`로 id를 얻어 `GET /api/v1/articles/<id>/`
+- 응답 전에는 데이터가 없으므로 `ref(null)` + `v-if`로 렌더링
+- 작성: `v-model`로 입력 바인딩 → `@submit.prevent`로 `axios({ method: 'post', url, data: { title, content } })` → 성공하면 `router.push({ name: 'ArticleView' })`
+- 실패 이유는 `err.response.data`로 확인
+- **Preflight**: JSON 본문을 보내는 POST처럼 단순 요청이 아니면 브라우저가 먼저 `OPTIONS` 요청으로 허용 여부를 확인
+
+## 09 Vue with DRF 02 (Auth with DRF)
+
+### 인증 vs 권한
+
+| 구분 | 인증 (Authentication) | 권한 (Permission) |
+|---|---|---|
+| 질문 | **누구인가?** | **해도 되는가?** |
+| 실패 응답 | **401 Unauthorized** (자격 증명 없음·무효) | **403 Forbidden** (누구인지는 알지만 권한 없음) |
+
+- 인증은 view 함수 시작 시 **가장 먼저 실행**되며, 자격 증명을 **식별만** 함 (허용/거부는 권한이 결정)
+- Token 인증에서 헤더 없이 보호된 view에 요청하면 **401**, 일반 사용자 토큰으로 `IsAdminUser` view에 요청하면 **403**
+
+### Token 인증 설정
+
+```python
+# settings.py
+INSTALLED_APPS = [..., 'rest_framework.authtoken', 'dj_rest_auth', ...]
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': ['rest_framework.authentication.TokenAuthentication'],
+}
+```
+
+- 인증 정책: 전역 `DEFAULT_AUTHENTICATION_CLASSES` 또는 view별 `@authentication_classes([...])`
+- Session 인증은 쿠키 + CSRF 토큰 필요, **Token 인증**은 헤더에 직접 담아 출처가 다른 Vue ↔ Django에 적합
+- 토큰은 `authtoken_token` 테이블에 저장, 기본 Token은 **만료 없음** (로그아웃하면 삭제)
+
+### dj-rest-auth
+
+- 회원가입·로그인·로그아웃 등 인증 기능을 **API 엔드포인트**로 제공 (`django.contrib.auth` 위에서 확장)
+- `path('accounts/', include('dj_rest_auth.urls'))`, 회원가입은 `dj-rest-auth[with-social]` 설치 후 `path('accounts/signup/', include('dj_rest_auth.registration.urls'))` + `SITE_ID = 1`
+- 로그인 성공 응답: `{"key": "토큰값"}`
+
+### 토큰 보내기 형식
+
+```text
+Authorization: Token 9944b09199c62bcf9418ad846dd0e4bbdfc6ee4b
+```
+
+- 헤더 이름 **`Authorization`**, 값은 **`Token` + 공백 + 키** (공백 없으면 익명 요청으로 처리)
+
+### 권한 정책
+
+| 클래스 | 허용 대상 |
+|---|---|
+| **IsAuthenticated** | 인증된 사용자만 |
+| **IsAdminUser** | `is_staff=True`인 관리자만 |
+| **IsAuthenticatedOrReadOnly** | 비인증은 읽기(GET·HEAD·OPTIONS)만, 인증은 모두 |
+| **AllowAny** | 모두 (기본값) |
+
+```python
+@api_view(['GET', 'POST'])
+@permission_classes([IsAuthenticated])
+def article_list(request):
+    ...
+    serializer.save(user=request.user)   # 작성자를 현재 로그인한 사용자로 저장
+```
+
+- 권한 정책: 전역 `DEFAULT_PERMISSION_CLASSES` 또는 view별 `@permission_classes([...])`
+- 작성자 필드는 serializer의 `read_only_fields = ('user',)`로 유효성 검사에서 제외
+
+## 10 Vue with DRF 03 (Auth with Vue · Custom User)
+
+### Vue 인증 흐름
+
+1. 회원가입: SignUpView → `accountStore.signUp(payload)` → `POST /accounts/signup/` (`username`, `password1`, `password2`)
+2. 로그인: LogInView → `accountStore.logIn(payload)` → `POST /accounts/login/` → 응답의 `res.data.key`를 `token`에 저장 후 `router.push`
+3. 인증이 필요한 요청마다 헤더에 토큰 포함
+
+```js
+// stores/accounts.js
+const token = ref(null)
+const isLogin = computed(() => token.value ? true : false)   // 토큰 유무로 로그인 상태 계산
+...
+}, { persist: true })   // 새로고침해도 토큰 유지 (Local Storage)
+
+// 요청 시
+axios({
+  method: 'get',
+  url: `${API_URL}/api/v1/articles/`,
+  headers: { Authorization: `Token ${accountStore.token}` }
+})
+```
+
+- store 안에서도 `useRouter()` 사용 가능 (Pinia store도 앱 안에서 만들어짐)
+- 토큰이 필요한지는 **Django view의 권한 설정**이 결정 (상세 조회는 권한 설정이 없어 토큰 불필요)
+- `isLogin`은 토큰이 **있는지만** 확인 → 서버에서 무효가 된 토큰이어도 true, 요청은 401
+
+### 내비게이션 가드로 접근 제어
+
+```js
+// router/index.js
+router.beforeEach((to) => {
+  const accountStore = useAccountStore()
+  if (to.name === 'ArticleView' && !accountStore.isLogin) {
+    window.alert('로그인이 필요합니다.')
+    return { name: 'LogInView' }
+  }
+  if ((to.name === 'SignUpView' || to.name === 'LogInView') && accountStore.isLogin) {
+    window.alert('이미 로그인 되어 있습니다.')
+    return { name: 'ArticleView' }
+  }
+})
+```
+
+- 가드는 조건에 적은 페이지만 검사 → 로그인이 필요한 페이지가 늘면 조건에 추가
+
+### User Customize (회원가입에 age 추가)
+
+1. **모델**: `User(AbstractUser)`에 `age = models.PositiveIntegerField(null=True, blank=True)` → `makemigrations`, `migrate`
+2. **Vue**: SignUpView에 `<input type="number" v-model.number="age">`, payload와 axios `data`에 `age` 추가
+3. 이대로면 age는 **저장되지 않음**: 기본 `RegisterSerializer`는 `username`, `email`, `password1`, `password2`만 알고 모르는 필드는 버림
+4. **CustomRegisterSerializer**: `RegisterSerializer`를 상속해 `age` 필드 추가 + `save()` 오버라이드
+5. **settings.py**: `REST_AUTH`에 등록
+
+```python
+# accounts/serializers.py
+class CustomRegisterSerializer(RegisterSerializer):
+    age = serializers.IntegerField(min_value=0)   # 음수는 400으로 거절
+
+    def save(self, request):
+        user = super().save(request)               # 기본 정보 저장
+        user.age = self.validated_data.get('age')  # 추가 필드 저장
+        user.save()
+        return user
+
+# my_api/settings.py
+REST_AUTH = {
+    'REGISTER_SERIALIZER': 'accounts.serializers.CustomRegisterSerializer',
+}
+```
+
 ## 헷갈리는 차이점 한눈에
 
 | 비교 | 앞의 것 | 뒤의 것 |
@@ -423,6 +664,14 @@ router.beforeEach((to, from) => {
 | `useRoute` vs `useRouter` | 현재 경로 정보 읽기 | 이동·제어 |
 | `beforeEnter` vs `onBeforeRouteUpdate` | 다른 URL에서 진입할 때 | 같은 라우트 안에서 params가 바뀔 때 |
 | `beforeEach` vs `afterEach` | 이동 직전, 취소·redirect 가능 | 확정 후, 취소 불가 |
+| props·emit vs Pinia (07) | 부모·자식 사이로 한 단계씩 전달 | 중앙 저장소에 어떤 컴포넌트든 직접 접근 |
+| getters vs actions (07) | state에서 계산된 값 (computed) | state 변경·비동기·API 호출 (function) |
+| `store.count` vs `storeToRefs` (07) | 그대로 접근, `.value` 없음 | 구조분해해도 반응형 유지, 스크립트에서 `.value` |
+| SOP vs CORS (08) | 다른 출처 응답 읽기를 **막는** 브라우저 정책 | 서버가 허용한 출처에 한해 **풀어 주는** 정책 |
+| 401 vs 403 (09) | 인증 실패: 누구인지 모름 | 권한 없음: 누구인지는 앎 |
+| 인증 vs 권한 (09) | 누구인가? (식별만) | 해도 되는가? (허용·거부 결정) |
+| Session vs Token 인증 (09) | 쿠키(sessionid) + CSRF 필요 | 헤더에 직접, 다른 출처 프로젝트에 적합 |
+| IsAuthenticated vs IsAuthenticatedOrReadOnly (09) | 비인증은 모든 요청 거부 | 비인증도 읽기(GET 등)는 허용 |
 
 ## 단답형 철자·기호 체크
 
@@ -452,6 +701,17 @@ router.beforeEach((to, from) => {
 | 전역 가드 | `beforeEach` / `beforeResolve` / `afterEach` |
 | 라우터 가드 | `beforeEnter` |
 | 컴포넌트 가드 | `onBeforeRouteLeave` / `onBeforeRouteUpdate` |
+| store 정의 / 이름 패턴 (07) | `defineStore('id', () => {...})` / `use…Store` |
+| 반응형 구조분해 (07) | `storeToRefs(store)` |
+| persist 설정 (07) | `pinia.use(piniaPluginPersistedstate)` / `{ persist: true }` |
+| CORS 허용 출처 (08) | `CORS_ALLOWED_ORIGINS` |
+| 토큰 인증 앱 / 클래스 (09) | `rest_framework.authtoken` / `TokenAuthentication` |
+| 인증·권한 전역 설정 (09) | `DEFAULT_AUTHENTICATION_CLASSES` / `DEFAULT_PERMISSION_CLASSES` |
+| view별 권한 (09) | `@permission_classes([IsAuthenticated])` |
+| 토큰 헤더 (09·10) | `Authorization: Token <key>` |
+| 작성자 저장 (09) | `serializer.save(user=request.user)` |
+| 로그인 응답 토큰 (10) | `res.data.key` |
+| 회원가입 Serializer 등록 (10) | `REST_AUTH = { 'REGISTER_SERIALIZER': ... }` |
 
 ## 서술형 한 문장 정리
 
@@ -468,6 +728,11 @@ router.beforeEach((to, from) => {
 - **One-Way Data Flow**: props는 부모에서 자식으로만 흐르는 **하향식 단방향 바인딩**이며, 자식이 실수로 부모 상태를 바꿔 데이터 흐름을 **예측하기 어렵게 만드는 것을 막기** 위함이다.
 - **props 수정**: 자식은 props를 직접 수정할 수 없으므로(읽기 전용) **emit으로 부모에게 이벤트를 알리고**, 실제 데이터 변경은 **부모 컴포넌트**가 한다.
 - **package-lock.json**: 실제 설치된 패키지의 **정확한 버전**을 기록해 협업·배포 환경에서도 **동일한 패키지 구성을 재현**할 수 있게 한다.
+- **Pinia가 필요한 이유 (07)**: 여러 컴포넌트가 같은 상태를 쓰거나 바꿔야 할 때 props·emit 전달이 깊어지므로, 공유 상태를 **중앙 저장소(store)** 에 두고 어떤 컴포넌트든 **직접 접근**하게 한다.
+- **storeToRefs (07)**: store를 그냥 구조분해하면 **값만 복사되어 반응형이 끊기므로**, state와 getters는 **storeToRefs로 꺼내** 반응형을 유지한다.
+- **CORS (08)**: 브라우저는 SOP로 **다른 출처의 응답을 읽지 못하게** 막으므로, 서버가 응답 헤더로 **허용할 출처를 알려 주어야** 다른 출처의 Vue가 데이터를 받을 수 있다.
+- **401 vs 403 (09)**: 401은 유효한 자격 증명이 없어 **사용자를 식별하지 못한** 경우이고, 403은 사용자가 누구인지는 알지만 **해당 요청에 대한 권한이 없는** 경우이다.
+- **Vue의 토큰 활용 (10)**: 로그인 응답으로 받은 토큰을 **Pinia store에 저장**하고, 인증이 필요한 요청마다 **Authorization 헤더에 Token 형식으로 담아** 보낸다.
 - **SPA 라우팅이 필요한 이유**: 라우팅이 없으면 URL로 페이지 변화를 알 수 없어 **새로고침 시 첫 페이지로 돌아가고**, 링크 공유와 **브라우저 뒤로 가기**를 쓸 수 없다.
 - **push vs replace**: router.push는 history stack에 **새 기록을 쌓아** 뒤로 가기가 가능하고, router.replace는 **현재 기록을 교체**해 이전 URL로 돌아갈 수 없다.
 - **onBeforeRouteUpdate가 필요한 이유**: 같은 라우트에서 params만 바뀌면 **컴포넌트가 재사용되어 setup이 다시 실행되지 않으므로**, 처음 복사해 둔 값을 이 가드에서 **직접 갱신**해야 한다.
