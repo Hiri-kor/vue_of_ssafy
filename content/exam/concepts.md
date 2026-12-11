@@ -3,7 +3,9 @@
 - "## 제목" 단위로 작성하면 오른쪽 목차에 표시됩니다.
 - ::: tip|note|warn|key 박스 문법을 그대로 쓸 수 있습니다.
 - 시험 범위 밖: 각 교재의 '참고' 챕터, SFC 교재의 '추가 주제'(Virtual DOM, Composition API & Options API)
-- 07~10(State Management, Vue with DRF)은 공지 범위 밖이지만 함께 복습하도록 추가. 공통 표·목록에는 항목 이름 뒤에 (07)처럼 강의 번호 표시
+- 07~10(State Management, Vue with DRF)은 공지 범위 밖. '[07~10 숨김]' 주석으로 가려 둠 (07~10 섹션 1곳 + 차이점·단답형·서술형 3곳)
+  다시 보이게 하려면 각 주석의 시작 줄과 끝 줄을 지우고, exam.json의 hiddenLectures를 lectures 끝으로 옮기기
+  (공통 표·목록의 07~10 항목은 이름 뒤에 (07)처럼 강의 번호 표시)
 -->
 
 ## 시험 직전 체크
@@ -402,6 +404,8 @@ router.beforeEach((to, from) => {
   - `ref(route.params.id)`는 처음 값만 복사 → `onBeforeRouteUpdate`로 직접 갱신
   - 템플릿의 `{{ route.params.id }}`, `computed(() => route.params.id)`는 자동 갱신
 
+<!-- [07~10 숨김] 시작 — 다시 보이게 하려면 이 줄과 아래 "[07~10 숨김] 끝" 줄을 지우세요
+
 ## 07 State Management
 
 ::: note 공지 범위 밖
@@ -642,6 +646,8 @@ REST_AUTH = {
 }
 ```
 
+[07~10 숨김] 끝 -->
+
 ## 헷갈리는 차이점 한눈에
 
 | 비교 | 앞의 것 | 뒤의 것 |
@@ -664,6 +670,10 @@ REST_AUTH = {
 | `useRoute` vs `useRouter` | 현재 경로 정보 읽기 | 이동·제어 |
 | `beforeEnter` vs `onBeforeRouteUpdate` | 다른 URL에서 진입할 때 | 같은 라우트 안에서 params가 바뀔 때 |
 | `beforeEach` vs `afterEach` | 이동 직전, 취소·redirect 가능 | 확정 후, 취소 불가 |
+
+<!-- [07~10 숨김] 시작 — 다시 보이게 하려면 이 줄과 아래 "[07~10 숨김] 끝" 줄을 지우세요
+| 비교 | 앞의 것 | 뒤의 것 |
+|---|---|---|
 | props·emit vs Pinia (07) | 부모·자식 사이로 한 단계씩 전달 | 중앙 저장소에 어떤 컴포넌트든 직접 접근 |
 | getters vs actions (07) | state에서 계산된 값 (computed) | state 변경·비동기·API 호출 (function) |
 | `store.count` vs `storeToRefs` (07) | 그대로 접근, `.value` 없음 | 구조분해해도 반응형 유지, 스크립트에서 `.value` |
@@ -672,6 +682,7 @@ REST_AUTH = {
 | 인증 vs 권한 (09) | 누구인가? (식별만) | 해도 되는가? (허용·거부 결정) |
 | Session vs Token 인증 (09) | 쿠키(sessionid) + CSRF 필요 | 헤더에 직접, 다른 출처 프로젝트에 적합 |
 | IsAuthenticated vs IsAuthenticatedOrReadOnly (09) | 비인증은 모든 요청 거부 | 비인증도 읽기(GET 등)는 허용 |
+[07~10 숨김] 끝 -->
 
 ## 단답형 철자·기호 체크
 
@@ -701,6 +712,10 @@ REST_AUTH = {
 | 전역 가드 | `beforeEach` / `beforeResolve` / `afterEach` |
 | 라우터 가드 | `beforeEnter` |
 | 컴포넌트 가드 | `onBeforeRouteLeave` / `onBeforeRouteUpdate` |
+
+<!-- [07~10 숨김] 시작 — 다시 보이게 하려면 이 줄과 아래 "[07~10 숨김] 끝" 줄을 지우세요
+| 무엇 | 정확한 표기 |
+|---|---|
 | store 정의 / 이름 패턴 (07) | `defineStore('id', () => {...})` / `use…Store` |
 | 반응형 구조분해 (07) | `storeToRefs(store)` |
 | persist 설정 (07) | `pinia.use(piniaPluginPersistedstate)` / `{ persist: true }` |
@@ -712,6 +727,7 @@ REST_AUTH = {
 | 작성자 저장 (09) | `serializer.save(user=request.user)` |
 | 로그인 응답 토큰 (10) | `res.data.key` |
 | 회원가입 Serializer 등록 (10) | `REST_AUTH = { 'REGISTER_SERIALIZER': ... }` |
+[07~10 숨김] 끝 -->
 
 ## 서술형 한 문장 정리
 
@@ -728,11 +744,14 @@ REST_AUTH = {
 - **One-Way Data Flow**: props는 부모에서 자식으로만 흐르는 **하향식 단방향 바인딩**이며, 자식이 실수로 부모 상태를 바꿔 데이터 흐름을 **예측하기 어렵게 만드는 것을 막기** 위함이다.
 - **props 수정**: 자식은 props를 직접 수정할 수 없으므로(읽기 전용) **emit으로 부모에게 이벤트를 알리고**, 실제 데이터 변경은 **부모 컴포넌트**가 한다.
 - **package-lock.json**: 실제 설치된 패키지의 **정확한 버전**을 기록해 협업·배포 환경에서도 **동일한 패키지 구성을 재현**할 수 있게 한다.
+- **SPA 라우팅이 필요한 이유**: 라우팅이 없으면 URL로 페이지 변화를 알 수 없어 **새로고침 시 첫 페이지로 돌아가고**, 링크 공유와 **브라우저 뒤로 가기**를 쓸 수 없다.
+- **push vs replace**: router.push는 history stack에 **새 기록을 쌓아** 뒤로 가기가 가능하고, router.replace는 **현재 기록을 교체**해 이전 URL로 돌아갈 수 없다.
+- **onBeforeRouteUpdate가 필요한 이유**: 같은 라우트에서 params만 바뀌면 **컴포넌트가 재사용되어 setup이 다시 실행되지 않으므로**, 처음 복사해 둔 값을 이 가드에서 **직접 갱신**해야 한다.
+
+<!-- [07~10 숨김] 시작 — 다시 보이게 하려면 이 줄과 아래 "[07~10 숨김] 끝" 줄을 지우세요
 - **Pinia가 필요한 이유 (07)**: 여러 컴포넌트가 같은 상태를 쓰거나 바꿔야 할 때 props·emit 전달이 깊어지므로, 공유 상태를 **중앙 저장소(store)** 에 두고 어떤 컴포넌트든 **직접 접근**하게 한다.
 - **storeToRefs (07)**: store를 그냥 구조분해하면 **값만 복사되어 반응형이 끊기므로**, state와 getters는 **storeToRefs로 꺼내** 반응형을 유지한다.
 - **CORS (08)**: 브라우저는 SOP로 **다른 출처의 응답을 읽지 못하게** 막으므로, 서버가 응답 헤더로 **허용할 출처를 알려 주어야** 다른 출처의 Vue가 데이터를 받을 수 있다.
 - **401 vs 403 (09)**: 401은 유효한 자격 증명이 없어 **사용자를 식별하지 못한** 경우이고, 403은 사용자가 누구인지는 알지만 **해당 요청에 대한 권한이 없는** 경우이다.
 - **Vue의 토큰 활용 (10)**: 로그인 응답으로 받은 토큰을 **Pinia store에 저장**하고, 인증이 필요한 요청마다 **Authorization 헤더에 Token 형식으로 담아** 보낸다.
-- **SPA 라우팅이 필요한 이유**: 라우팅이 없으면 URL로 페이지 변화를 알 수 없어 **새로고침 시 첫 페이지로 돌아가고**, 링크 공유와 **브라우저 뒤로 가기**를 쓸 수 없다.
-- **push vs replace**: router.push는 history stack에 **새 기록을 쌓아** 뒤로 가기가 가능하고, router.replace는 **현재 기록을 교체**해 이전 URL로 돌아갈 수 없다.
-- **onBeforeRouteUpdate가 필요한 이유**: 같은 라우트에서 params만 바뀌면 **컴포넌트가 재사용되어 setup이 다시 실행되지 않으므로**, 처음 복사해 둔 값을 이 가드에서 **직접 갱신**해야 한다.
+[07~10 숨김] 끝 -->

@@ -4,5 +4,7 @@
   "date": "2026-12-21",
   "time": "09:00 ~ 10:00 (1시간)",
   "types": "객관식, 단답형, 서술형",
-  "lectures": ["intro", "syntax1", "syntax2", "sfc", "state-flow", "router", "state", "drf1", "drf2", "drf3"]
+  "lectures": ["intro", "syntax1", "syntax2", "sfc", "state-flow", "router"],
+  "_hiddenLecturesNote": "시험 대비 공간에서 숨긴 강의. 다시 보이게 하려면 lectures 끝으로 옮기기 (concepts.md·info.md의 [07~10 숨김] 주석도 함께 해제)",
+  "hiddenLectures": ["state", "drf1", "drf2", "drf3"]
 }
