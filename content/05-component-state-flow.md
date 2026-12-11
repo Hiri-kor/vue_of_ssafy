@@ -844,7 +844,7 @@ ParentChild는 이벤트를 직접 쓰지 않고 위로 전달만 함 (릴레이
 
 4. 버튼 클릭 후 결과 확인 — `이름 변경` 버튼 클릭 시 `Alice` → **`Bella`** 로 변경
 
-::: code updateName
+::: code src/components/Parent.vue
 
 ## 참고: 정적 & 동적 props 주의사항
 

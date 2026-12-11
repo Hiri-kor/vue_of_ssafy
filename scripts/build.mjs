@@ -41,9 +41,14 @@ function walk(dir, base = dir, out = []) {
 function collectCode(dirName) {
   const dirPath = join(CODE, dirName)
   const map = new Map()
-  for (const rel of walk(dirPath)) {
+  const files = walk(dirPath)
+  const doneKeys = new Set(files.filter((r) => r.startsWith('done/')).map((r) => r.slice(5)))
+  for (const rel of files) {
     const isDone = rel.startsWith('done/')
-    const key = isDone ? rel.slice(5) : rel
+    // 실습이 하위 폴더(예: vue-project/src/App.vue)에 있고 done/에 같은 파일(done/src/App.vue)이 있으면
+    // 앞 폴더를 떼서 정답과 짝지음. done/에 짝이 없으면 원래 경로를 그대로 키로 사용
+    const stripped = rel.slice(rel.indexOf('/') + 1)
+    const key = isDone ? rel.slice(5) : rel.includes('/') && doneKeys.has(stripped) ? stripped : rel
     if (!map.has(key)) map.set(key, { key })
     const entry = map.get(key)
     const source = readFileSync(join(dirPath, rel), 'utf8').replace(/\r\n/g, '\n')

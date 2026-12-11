@@ -312,7 +312,7 @@ const router = createRouter({
 
 공식 문서: <https://router.vuejs.org/guide/essentials/named-routes.html>
 
-::: code router
+::: code src/router/index.js
 
 ## Dynamic Route Matching
 
