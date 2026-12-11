@@ -1105,7 +1105,7 @@ const removeTodo = function (selectedTodo) {
     a) onCreated  b) onUpdated  c) onMounted  d) onBeforeMount
 11. 라이프사이클 훅은 어떻게 작성해야 하나요?
     a) 비동기적으로 작성  b) 동기적으로 작성  c) setTimeout 안에 작성  d) watch 안에 작성
-12. computed에서 원본 배열을 정렬할 때 주의할 점은?
+12. computed에서 원본 배열을 정렬할 때 주의할 점은? <span class="badge ref-tag" title="이 문항은 교재의 참고 챕터 내용입니다 (시험 범위 예외)">참고 챕터</span>
     a) 원본 배열을 직접 수정해야 함  b) 복사본을 만들어 수정해야 함  c) watch를 대신 사용해야 함  d) 정렬은 불가능함
 
 <details><summary>정답 및 해설</summary>

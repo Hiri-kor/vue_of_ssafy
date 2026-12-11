@@ -5,7 +5,12 @@
 | 과목 | Vue |
 | 일시 | 12월 21일 (월) 09:00 ~ 10:00 (1시간) |
 | 유형 | 객관식, 단답형, 서술형 |
-| 범위 | Vue Intro, Basic Syntax 01·02, SFC, Component State Flow, Router, State Management, Vue with DRF 01~03 전 범위 (01~10) |
+| 범위 | Vue Intro, Basic Syntax 01·02, SFC, Component State Flow, Router 전 범위 |
+
+::: note 07~10 강의도 함께 담음
+개념보기와 강의안 문제에는 공지 범위(01~06) 밖인 07 State Management, 08~10 Vue with DRF도 함께 담았습니다.
+각 부분에 강의 번호가 붙어 있으니, 01~06을 먼저 보고 07~10으로 넘어가세요.
+:::
 
 ::: warn 시험 범위 예외
 - 각 교재의 **'참고'** 챕터

@@ -1057,7 +1057,7 @@ scoped를 붙이면 Vue가 요소에 `data-v-xxxx` 속성을 붙이고, 선택�
    a) `index.html`  b) `App.vue`  c) `main.js`  d) `vite.config.js`
 9. 모든 컴포넌트를 포함하는 최상위 컴포넌트는?
    a) `main.js`  b) `index.html`  c) `MyComponent.vue`  d) `App.vue`
-10. Virtual DOM을 사용하는 가장 큰 이유는?
+10. Virtual DOM을 사용하는 가장 큰 이유는? <span class="badge ref-tag" title="이 문항은 SFC 교재의 추가 주제 내용입니다 (시험 범위 예외)">추가 주제</span>
     a) 코드의 양을 줄이기 위해  b) 성능 향상을 위해  c) SEO를 최적화하기 위해  d) 직접 DOM에 접근하기 위해
 
 <details><summary>정답 및 해설</summary>

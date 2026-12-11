@@ -1028,7 +1028,7 @@ const API_KEY = import.meta.env.VITE_TMDB_API_KEY
    a) SERIALIZER_CLASSES  b) CUSTOM_SERIALIZERS  c) REST_FRAMEWORK  d) REST_AUTH
 9. 로그아웃 시 Vue에서 가장 중요한 처리 로직은? <span class="badge ref-tag" title="이 문항은 교재의 참고 챕터 내용입니다 (시험 범위 예외)">참고 챕터</span>
    a) Pinia store의 토큰을 null로 변경  b) DRF에 로그아웃 요청만 보내기  c) 브라우저 쿠키 삭제  d) 페이지를 새로고침
-10. 회원가입 성공 후 바로 로그인 시키는 방법은?
+10. 회원가입 성공 후 바로 로그인 시키는 방법은? <span class="badge ref-tag" title="이 문항은 교재의 참고 챕터 내용입니다 (시험 범위 예외)">참고 챕터</span>
     a) 회원가입 응답의 username을 저장한다.  b) 로그인 페이지로 이동시킨다.  c) 회원가입 액션에서 로그인 액션을 호출한다.  d) localStorage에 직접 토큰을 저장한다.
 
 <details><summary>정답 및 해설</summary>
