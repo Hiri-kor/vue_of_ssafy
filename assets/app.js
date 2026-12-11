@@ -86,6 +86,143 @@
     return lines.join('\n')
   }
 
+  /* ---------- AI 예상 문제: 단답형·서술형 → 직접 입력하고 채점 ---------- */
+  // "N. 문제" + 빈 줄 + <details><summary>정답|모범 답안</summary> … </details> 를 읽어
+  // 같은 ## 섹션 안의 문항을 묶어 채점 블록 하나로 바꿉니다. 형식이 맞지 않는 문항은 원문 그대로 둡니다.
+  // 단답형: `정답` 한 줄 + "해설: …" / 서술형: 모범 답안 문단 + "핵심 키워드: a, b, c"
+  function buildWritten(md) {
+    const lines = md.split('\n')
+    const out = []
+    let group = null
+    const flush = () => { if (group) out.push('', renderWritten(group), ''); group = null }
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i]
+      const m = line.match(/^(\d+)\.\s+(.*)$/)
+      let j = i + 1
+      while (m && j < lines.length && !lines[j].trim()) j++
+      const d = m && (lines[j] || '').match(/^<details><summary>(정답|모범 답안)<\/summary>\s*$/)
+      const end = d ? lines.findIndex((l, k) => k > j && /^<\/details>/.test(l)) : -1
+      const item = end > 0 && parseWritten(m[1], m[2], d[1] === '정답' ? 'short' : 'essay', lines.slice(j + 1, end))
+      if (!item) {
+        if (group && !line.trim()) continue
+        flush()
+        out.push(line)
+        continue
+      }
+      if (group && group.type !== item.type) flush()
+      if (!group) group = { type: item.type, items: [] }
+      group.items.push(item)
+      i = end
+    }
+    flush()
+    return out.join('\n')
+  }
+  function parseWritten(n, text, type, body) {
+    body = body.map((l) => l.trim()).filter(Boolean)
+    if (type === 'short') {
+      const ans = body.find((l) => /^`.+`$/.test(l))
+      const expl = body.find((l) => /^해설:/.test(l))
+      return ans && { n, text, type, answer: ans.slice(1, -1), expl: expl ? expl.replace(/^해설:\s*/, '') : '' }
+    }
+    const kw = body.find((l) => /^핵심 키워드:/.test(l))
+    const model = body.filter((l) => l !== kw)
+    if (!kw || !model.length) return null
+    return { n, text, type, model: model.join('\n\n'), kws: kw.replace(/^핵심 키워드:\s*/, '').split(/\s*,\s*/).filter(Boolean) }
+  }
+  function renderWritten(g) {
+    const inline = (t) => marked.parseInline(t)
+    const html = `<div class="wquiz" data-type="${g.type}"><div class="quiz-head"><span class="quiz-score"></span>` +
+      `<button type="button" class="quiz-reset">다시 풀기</button></div>` +
+      g.items.map((q) => `<div class="quiz-q wq" data-id="${q.type}-${q.n}" data-type="${q.type}"` +
+        (q.type === 'short' ? ` data-answer="${esc(q.answer)}">` : ` data-kw="${esc(q.kws.join('|'))}">`) +
+        `<p class="quiz-text"><b>${q.n}.</b> ${inline(q.text)}</p>` +
+        (q.type === 'short'
+          ? `<div class="wq-row"><input type="text" class="wq-input" placeholder="답을 입력하고 Enter" autocomplete="off" spellcheck="false">` +
+            `<button type="button" class="wq-check">채점</button></div>`
+          : `<textarea class="wq-input" rows="4" placeholder="답안을 쓰고 채점을 누르세요 (Ctrl+Enter)"></textarea>` +
+            `<div class="wq-row end"><button type="button" class="wq-check">채점</button></div>`) +
+        `<div class="quiz-fb wq-fb" hidden><b class="quiz-result"></b>` +
+        (q.type === 'short'
+          ? `<div>정답: <code>${esc(q.answer)}</code></div>${q.expl ? `<div>${inline(q.expl)}</div>` : ''}` +
+            `<div class="wq-judge"><button type="button" data-judge="ok">정답으로 인정</button>` +
+            `<span class="muted small">표현만 다르고 뜻이 같으면 눌러 주세요</span></div>`
+          : `<div class="wq-kws"></div><div class="wq-model"><b>모범 답안</b>${marked.parse(q.model)}</div>` +
+            `<div class="wq-judge"><span class="small">스스로 판정</span>` +
+            `<button type="button" data-judge="ok">맞음</button><button type="button" data-judge="part">부족함</button></div>`) +
+        `</div></div>`).join('') +
+      `</div>`
+    return html.replace(/\n/g, ' ')
+  }
+
+  // 채점 상태는 localStorage 'wq'에 { id: { v: 입력, c: 채점함, s: 'ok'|'no'|'part', m: 직접 인정 } } 로 저장
+  const wqAll = () => store.get('wq', {})
+  function wqSave(id, st) {
+    const all = wqAll()
+    if (st) all[id] = st
+    else delete all[id]
+    store.set('wq', all)
+  }
+  const wqNorm = (s) => (s || '').toLowerCase().replace(/[\s`'"‘’“”;]/g, '').replace(/\(\)$/, '')
+  function wqApply(q, st) {
+    const input = $('.wq-input', q)
+    const fb = $('.quiz-fb', q)
+    input.value = st.v || ''
+    input.readOnly = !!st.c
+    $('.wq-check', q).disabled = !!st.c
+    q.classList.toggle('answered', !!st.c)
+    if (!st.c) { fb.hidden = true; return }
+    if (q.dataset.type === 'short') {
+      const ok = st.s === 'ok'
+      fb.className = 'quiz-fb wq-fb ' + (ok ? 'ok' : 'no')
+      $('.quiz-result', fb).textContent = ok ? (st.m ? '정답으로 인정했습니다.' : '정답입니다!') : '오답입니다.'
+      $('.wq-judge', fb).hidden = ok
+    } else {
+      const kws = q.dataset.kw.split('|')
+      const v = wqNorm(st.v)
+      const hit = kws.filter((k) => k.split(/\s+/).every((t) => v.includes(wqNorm(t))))
+      fb.className = 'quiz-fb wq-fb ' + (st.s === 'ok' ? 'ok' : st.s === 'part' ? 'no' : 'wait')
+      $('.quiz-result', fb).textContent = `핵심 키워드 ${hit.length} / ${kws.length}개 포함` +
+        (st.s ? ` · ${st.s === 'ok' ? '맞음' : '부족함'}으로 판정` : ' · 모범 답안과 비교해 스스로 판정해 주세요')
+      $('.wq-kws', fb).innerHTML = kws.map((k) =>
+        `<span class="wq-kw ${hit.includes(k) ? 'hit' : 'miss'}">${hit.includes(k) ? '✓' : '✗'} ${esc(k.replace(/`/g, ''))}</span>`).join('')
+      $$('[data-judge]', fb).forEach((b) => b.classList.toggle('on', b.dataset.judge === st.s))
+    }
+    fb.hidden = false
+  }
+  function wqCheck(q) {
+    const input = $('.wq-input', q)
+    if (input.readOnly) return
+    if (!input.value.trim()) return input.focus()
+    const st = { v: input.value, c: 1 }
+    if (q.dataset.type === 'short') st.s = wqNorm(st.v) === wqNorm(q.dataset.answer) ? 'ok' : 'no'
+    wqSave(q.dataset.id, st)
+    wqApply(q, st)
+  }
+  function wqJudge(q, s) {
+    const st = wqAll()[q.dataset.id]
+    if (!st || !st.c) return
+    st.s = s
+    if (q.dataset.type === 'short') st.m = 1
+    wqSave(q.dataset.id, st)
+    wqApply(q, st)
+  }
+  function wqScore(wrap) {
+    const all = wqAll()
+    const qs = $$('.wq', wrap)
+    const sts = qs.map((q) => all[q.dataset.id] || {}).filter((s) => s.c)
+    const count = (s) => sts.filter((x) => x.s === s).length
+    $('.quiz-score', wrap).textContent = wrap.dataset.type === 'short'
+      ? `${count('ok')} / ${qs.length} 정답 · ${sts.length}문항 채점`
+      : `맞음 ${count('ok')} · 부족 ${count('part')} / ${qs.length}문항 · ${sts.length}문항 채점`
+  }
+  function wqRestore(root) {
+    const all = wqAll()
+    $$('.wquiz', root).forEach((w) => {
+      $$('.wq', w).forEach((q) => wqApply(q, all[q.dataset.id] || {}))
+      wqScore(w)
+    })
+  }
+
   /* ---------- 공통 ---------- */
   const lectures = DATA.lectures
   const hasCode = (lec) => lec.code.some((c) => c.files.length)
@@ -388,7 +525,8 @@
     } else if (page.id === 'concepts') {
       body = isEmptyMd(EXAM.concepts) ? pending('시험 직전 개념보기') : marked.parse(preprocess(EXAM.concepts))
     } else if (page.id === 'ai-quiz') {
-      body = isEmptyMd(EXAM.aiQuiz) ? pending('AI 예상 문제') : marked.parse(preprocess(EXAM.aiQuiz))
+      body = isEmptyMd(EXAM.aiQuiz) ? pending('AI 예상 문제')
+        : marked.parse(preprocess(buildWritten(EXAM.aiQuiz.replace(/\r\n?/g, '\n'))))
     } else {
       // 강의안 문제: 시험 범위 강의 노트의 확인 문제를 그대로 모음 (노트를 고치면 여기도 함께 바뀜)
       body = marked.parse(preprocess(examLectures().map((l) => {
@@ -425,6 +563,7 @@
       const f = findFile(files, slot.dataset.key)
       slot.replaceWith(f ? codeViewer(f) : pendingSlot(slot.dataset.key))
     })
+    wqRestore(article) // 단답형·서술형: 저장해 둔 답과 채점 결과 복원
 
     $('#toc').innerHTML = h2s.length
       ? `<div class="side-title">이 페이지</div><ul>${h2s.map((h) =>
@@ -532,6 +671,39 @@
     }
     const right = $$('.quiz-q.answered', quiz).filter((q) => !$('.quiz-opt.wrong', q)).length
     $('.quiz-score', quiz).textContent = `${right} / ${$$('.quiz-q', quiz).length} 정답`
+  })
+
+  // AI 예상 문제 단답형·서술형: 채점 / 판정 / 다시 풀기
+  document.addEventListener('click', (e) => {
+    const wrap = e.target.closest('.wquiz')
+    if (!wrap) return
+    if (e.target.closest('.quiz-reset')) {
+      $$('.wq', wrap).forEach((q) => { wqSave(q.dataset.id, null); wqApply(q, {}) })
+    } else {
+      const q = e.target.closest('.wq')
+      if (!q) return
+      const judge = e.target.closest('[data-judge]')
+      if (e.target.closest('.wq-check')) wqCheck(q)
+      else if (judge) wqJudge(q, judge.dataset.judge)
+      else return
+    }
+    wqScore(wrap)
+  })
+  // 단답형은 Enter, 서술형은 Ctrl(⌘)+Enter로 채점 (한글 입력 조합 중에는 무시)
+  document.addEventListener('keydown', (e) => {
+    const input = e.target.closest && e.target.closest('.wq-input')
+    if (!input || e.key !== 'Enter' || e.isComposing) return
+    if (input.tagName === 'TEXTAREA' && !(e.ctrlKey || e.metaKey)) return
+    e.preventDefault()
+    wqCheck(input.closest('.wq'))
+    wqScore(input.closest('.wquiz'))
+  })
+  // 채점 전에 쓰던 답도 저장 (페이지를 옮겨도 남도록)
+  document.addEventListener('input', (e) => {
+    const input = e.target.closest && e.target.closest('.wq-input')
+    if (!input || input.readOnly) return
+    const id = input.closest('.wq').dataset.id
+    wqSave(id, input.value ? { v: input.value } : null)
   })
 
   syncHl()
